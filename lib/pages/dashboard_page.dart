@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import '../models/produk.dart';
 import '../helpers/database_helper.dart';
 import 'form_produk_page.dart';
+import 'kelola_pelanggan_page.dart';
 
 class DashboardPage extends StatefulWidget {
   const DashboardPage({super.key});
@@ -308,6 +309,32 @@ class _DashboardPageState extends State<DashboardPage> {
                 ),
                 Icon(Icons.inventory_2_outlined, color: Colors.white, size: 38),
               ],
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Card(
+              color: Colors.teal.shade50,
+              child: ListTile(
+                leading: const CircleAvatar(
+                  backgroundColor: Colors.teal,
+                  child: Icon(Icons.people_alt, color: Colors.white),
+                ),
+                title: const Text(
+                  'Kelola Pelanggan',
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
+                subtitle: const Text('Master pelanggan dan lokasi GPS'),
+                trailing: const Icon(Icons.arrow_forward_ios, size: 16),
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => const KelolaPelangganPage(),
+                    ),
+                  );
+                },
+              ),
             ),
           ),
           Padding(

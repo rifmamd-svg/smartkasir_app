@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'kelola_karyawan_page.dart';
+import 'kelola_pelanggan_page.dart';
 
 class ProfilTokoPage extends StatefulWidget {
   const ProfilTokoPage({super.key});
@@ -155,6 +156,29 @@ class _ProfilTokoPageState extends State<ProfilTokoPage> {
               ),
             ),
           ),
+          Card(
+            child: ListTile(
+              leading: const CircleAvatar(
+                backgroundColor: Colors.teal,
+                child: Icon(Icons.location_on, color: Colors.white),
+              ),
+              title: const Text(
+                'Data Pelanggan & Lokasi GPS',
+                style: TextStyle(fontWeight: FontWeight.bold),
+              ),
+              subtitle: const Text('Kelola pelanggan dan Google Maps'),
+              trailing: const Icon(Icons.arrow_forward_ios, size: 16),
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => const KelolaPelangganPage(),
+                  ),
+                );
+              },
+            ),
+          ),
+          const SizedBox(height: 20),
           const SizedBox(height: 20),
           const Text(
             'Identitas Toko',
