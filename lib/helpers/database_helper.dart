@@ -1,0 +1,102 @@
+import 'package:flutter/foundation.dart';
+import 'package:sqflite/sqflite.dart';
+import 'package:path/path.dart';
+import 'package:sqflite_common_ffi_web/sqflite_ffi_web.dart';
+
+import '../models/produk.dart';
+
+class DatabaseHelper {
+  DatabaseHelper._init();
+  static final DatabaseHelper instance = DatabaseHelper._init();
+  static Database? _database;
+
+  Future<Database> get database async {
+    if (_database != null) return _database!;
+    _database = await _initDB('smartkasir.db');
+    return _database!;
+  }
+
+  Future<Database> _initDB(String fileName) async {
+    if (kIsWeb) {
+      databaseFactory = databaseFactoryFfiWeb;
+      return openDatabase(fileName, version: 1, onCreate: _createDB);
+    }
+    final dbPath = await getDatabasesPath();
+    return openDatabase(
+      join(dbPath, fileName),
+      version: 1,
+      onCreate: _createDB,
+    );
+  }
+
+  Future<void> _createDB(Database db, int version) async {
+    await db.execute('''
+      CREATE TABLE produk (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        kode_produk TEXT NOT NULL UNIQUE,
+        nama_produk TEXT NOT NULL,
+        kategori TEXT NOT NULL,
+        harga_beli REAL NOT NULL,
+        harga_jual REAL NOT NULL,
+        stok INTEGER NOT NULL,
+        gambar_path TEXT,
+        diskon_persen INTEGER NOT NULL DEFAULT 0,
+        created_at TEXT
+      )
+    ''');
+    final batch = db.batch();
+    for (final produk in produkAwalSQLite) {
+      final row = produk.toMap()..remove('id');
+      batch.insert('produk', row, conflictAlgorithm: ConflictAlgorithm.ignore);
+    }
+    await batch.commit(noResult: true);
+  }
+
+  Future<int> insertProduk(Produk produk) async {
+    final db = await database;
+    final row = produk.toMap()..remove('id');
+    return db.insert('produk', row, conflictAlgorithm: ConflictAlgorithm.abort);
+  }
+
+  Future<List<Produk>> getAllProduk() async {
+    final db = await database;
+    final rows = await db.query('produk', orderBy: 'harga_jual ASC');
+    return rows.map(Produk.fromMap).toList();
+  }
+
+  Future<List<Produk>> getProdukByKategori(String kategori) async {
+    if (kategori == 'Semua') return getAllProduk();
+    final db = await database;
+    final rows = await db.query(
+      'produk',
+      where: 'kategori = ?',
+      whereArgs: [kategori],
+      orderBy: 'harga_jual ASC',
+    );
+    return rows.map(Produk.fromMap).toList();
+  }
+
+  Future<List<Produk>> searchProduk(String keyword) async {
+    final db = await database;
+    final rows = await db.query(
+      'produk',
+      where: 'nama_produk LIKE ?',
+      whereArgs: ['%$keyword%'],
+      orderBy: 'harga_jual ASC',
+    );
+    return rows.map(Produk.fromMap).toList();
+  }
+
+  Future<int> updateProduk(Produk produk) async {
+    if (produk.id == null)
+      throw ArgumentError('ID produk wajib tersedia untuk update.');
+    final db = await database;
+    final row = produk.toMap()..remove('id');
+    return db.update('produk', row, where: 'id = ?', whereArgs: [produk.id]);
+  }
+
+  Future<int> deleteProduk(int id) async {
+    final db = await database;
+    return db.delete('produk', where: 'id = ?', whereArgs: [id]);
+  }
+}
