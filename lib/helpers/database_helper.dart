@@ -4,6 +4,7 @@ import 'package:path/path.dart';
 import 'package:sqflite_common_ffi_web/sqflite_ffi_web.dart';
 
 import '../models/produk.dart';
+import '../models/karyawan.dart';
 
 class DatabaseHelper {
   DatabaseHelper._init();
@@ -19,14 +20,44 @@ class DatabaseHelper {
   Future<Database> _initDB(String fileName) async {
     if (kIsWeb) {
       databaseFactory = databaseFactoryFfiWeb;
-      return openDatabase(fileName, version: 1, onCreate: _createDB);
+      return openDatabase(
+        fileName,
+        version: 2,
+        onCreate: _createDB,
+        onUpgrade: _onUpgrade,
+      );
     }
+
     final dbPath = await getDatabasesPath();
     return openDatabase(
       join(dbPath, fileName),
-      version: 1,
+      version: 2,
       onCreate: _createDB,
+      onUpgrade: _onUpgrade,
     );
+  }
+
+  Future<void> _createKaryawanTable(Database db) async {
+    await db.execute('''
+      CREATE TABLE karyawan (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        nama_karyawan TEXT NOT NULL,
+        pin TEXT NOT NULL,
+        peran TEXT NOT NULL
+      )
+    ''');
+
+    await db.insert('karyawan', {
+      'nama_karyawan': 'Ahmad',
+      'pin': '1234',
+      'peran': 'Kasir',
+    });
+
+    await db.insert('karyawan', {
+      'nama_karyawan': 'Siti',
+      'pin': '8888',
+      'peran': 'Manajer',
+    });
   }
 
   Future<void> _createDB(Database db, int version) async {
@@ -44,14 +75,24 @@ class DatabaseHelper {
         created_at TEXT
       )
     ''');
+
     final batch = db.batch();
     for (final produk in produkAwalSQLite) {
       final row = produk.toMap()..remove('id');
       batch.insert('produk', row, conflictAlgorithm: ConflictAlgorithm.ignore);
     }
     await batch.commit(noResult: true);
+
+    await _createKaryawanTable(db);
   }
 
+  Future<void> _onUpgrade(Database db, int oldVersion, int newVersion) async {
+    if (oldVersion < 2) {
+      await _createKaryawanTable(db);
+    }
+  }
+
+  // CRUD PRODUK - FITUR MINGGU 11
   Future<int> insertProduk(Produk produk) async {
     final db = await database;
     final row = produk.toMap()..remove('id');
@@ -88,8 +129,9 @@ class DatabaseHelper {
   }
 
   Future<int> updateProduk(Produk produk) async {
-    if (produk.id == null)
+    if (produk.id == null) {
       throw ArgumentError('ID produk wajib tersedia untuk update.');
+    }
     final db = await database;
     final row = produk.toMap()..remove('id');
     return db.update('produk', row, where: 'id = ?', whereArgs: [produk.id]);
@@ -98,5 +140,37 @@ class DatabaseHelper {
   Future<int> deleteProduk(int id) async {
     final db = await database;
     return db.delete('produk', where: 'id = ?', whereArgs: [id]);
+  }
+
+  // CRUD KARYAWAN - MINGGU 12
+  Future<int> insertKaryawan(Karyawan karyawan) async {
+    final db = await database;
+    final row = karyawan.toMap()..remove('id');
+    return db.insert('karyawan', row);
+  }
+
+  Future<List<Karyawan>> getAllKaryawan() async {
+    final db = await database;
+    final rows = await db.query('karyawan', orderBy: 'nama_karyawan ASC');
+    return rows.map(Karyawan.fromMap).toList();
+  }
+
+  Future<int> updateKaryawan(Karyawan karyawan) async {
+    if (karyawan.id == null) {
+      throw ArgumentError('ID karyawan wajib tersedia.');
+    }
+    final db = await database;
+    final row = karyawan.toMap()..remove('id');
+    return db.update(
+      'karyawan',
+      row,
+      where: 'id = ?',
+      whereArgs: [karyawan.id],
+    );
+  }
+
+  Future<int> deleteKaryawan(int id) async {
+    final db = await database;
+    return db.delete('karyawan', where: 'id = ?', whereArgs: [id]);
   }
 }

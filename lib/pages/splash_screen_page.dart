@@ -1,13 +1,14 @@
-﻿import 'dart:async';
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+
 import 'main_navigation_page.dart';
 
 class SplashScreenPage extends StatefulWidget {
   const SplashScreenPage({super.key});
 
   @override
-  State<SplashScreenPage> createState() =>
-      _SplashScreenPageState();
+  State<SplashScreenPage> createState() => _SplashScreenPageState();
 }
 
 class _SplashScreenPageState extends State<SplashScreenPage> {
@@ -21,28 +22,22 @@ class _SplashScreenPageState extends State<SplashScreenPage> {
   }
 
   void _mulaiHitungMundur() {
-    _timer = Timer.periodic(
-      const Duration(seconds: 1),
-      (timer) {
-        if (_durasiDetik > 1) {
-          setState(() {
-            _durasiDetik--;
-          });
-        } else {
-          _timer?.cancel();
+    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (_durasiDetik > 1) {
+        setState(() {
+          _durasiDetik--;
+        });
+      } else {
+        _timer?.cancel();
 
-          if (!mounted) return;
+        if (!mounted) return;
 
-          Navigator.pushReplacement(
-            context,
-            MaterialPageRoute(
-              builder: (context) =>
-                  const MainNavigationPage(),
-            ),
-          );
-        }
-      },
-    );
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(builder: (context) => const MainNavigationPage()),
+        );
+      }
+    });
   }
 
   @override
@@ -91,10 +86,7 @@ class _SplashScreenPageState extends State<SplashScreenPage> {
             const SizedBox(height: 6),
             const Text(
               'Aplikasi Kasir Point of Sale Digital',
-              style: TextStyle(
-                fontSize: 13,
-                color: Colors.white70,
-              ),
+              style: TextStyle(fontSize: 13, color: Colors.white70),
             ),
             const SizedBox(height: 36),
             const SizedBox(
@@ -108,18 +100,12 @@ class _SplashScreenPageState extends State<SplashScreenPage> {
             const SizedBox(height: 14),
             Text(
               'Menyiapkan sistem SmartKasir ($_durasiDetik detik)...',
-              style: const TextStyle(
-                fontSize: 12,
-                color: Colors.white70,
-              ),
+              style: const TextStyle(fontSize: 12, color: Colors.white70),
             ),
             const SizedBox(height: 40),
             const Text(
               'Versi 1.0.0 — Modul Pertemuan 10',
-              style: TextStyle(
-                fontSize: 11,
-                color: Colors.white70,
-              ),
+              style: TextStyle(fontSize: 11, color: Colors.white70),
             ),
           ],
         ),
