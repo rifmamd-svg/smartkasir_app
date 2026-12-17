@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart' hide GlobalMaterialLocalizations;
+import 'package:flutter_localizations/flutter_localizations.dart' as fl;
 
 import 'pages/splash_screen_page.dart';
 
@@ -14,6 +15,12 @@ class SmartKasirApp extends StatelessWidget {
     return MaterialApp(
       title: 'SmartKasir',
       debugShowCheckedModeBanner: false,
+      localizationsDelegates: [
+        fl.GlobalMaterialLocalizations.delegate,
+        fl.GlobalWidgetsLocalizations.delegate,
+        fl.GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: const [Locale('id'), Locale('en')],
       theme: ThemeData(
         useMaterial3: true,
         colorScheme: ColorScheme.fromSeed(
