@@ -1,7 +1,8 @@
-import 'package:material_ui/material_ui.dart';
+﻿import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 
 import '../helpers/database_helper.dart';
+import '../helpers/thermal_receipt_helper.dart';
 import '../models/produk.dart';
 import '../models/pelanggan.dart';
 import '../models/karyawan.dart';
@@ -239,6 +240,23 @@ class _PosPageState extends State<PosPage> {
 
       if (!mounted) return;
 
+      // Ambil transaksi yang baru tersimpan untuk membuat struk
+      final daftarTransaksi = await _db.getAllTransaksi();
+      final transaksiTersimpan = daftarTransaksi.firstWhere(
+        (item) => item.id == idNota,
+      );
+      final detailTersimpan = await _db.getDetailTransaksi(idNota);
+
+      if (!mounted) return;
+
+      await ThermalReceiptHelper.showThermalPreviewDialog(
+        context,
+        transaksi: transaksiTersimpan,
+        details: detailTersimpan,
+      );
+
+      if (!mounted) return;
+
       setState(() {
         _keranjang.clear();
         _bayarController.clear();
@@ -440,7 +458,7 @@ class _PosPageState extends State<PosPage> {
                     style: const TextStyle(fontSize: 13),
                   ),
                   subtitle: Text(
-                    '${_rupiah.format(_hargaFinal(item.produk))} × ${item.kuantiti} = ${_rupiah.format(item.subtotal)}',
+                    '${_rupiah.format(_hargaFinal(item.produk))} Ã— ${item.kuantiti} = ${_rupiah.format(item.subtotal)}',
                     style: const TextStyle(fontSize: 11),
                   ),
                   trailing: Row(
@@ -686,3 +704,4 @@ class _PosPageState extends State<PosPage> {
     );
   }
 }
+

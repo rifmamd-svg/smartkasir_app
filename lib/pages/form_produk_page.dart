@@ -1,5 +1,7 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'dart:convert';
+import 'package:image_picker/image_picker.dart';
 
 import '../models/produk.dart';
 import '../helpers/database_helper.dart';
@@ -31,6 +33,8 @@ class _FormProdukPageState extends State<FormProdukPage> {
   String _kategoriTerpilih = 'Makanan';
   bool _sedangMenyimpan = false;
   bool get _isEditMode => widget.produk != null;
+  String? _gambarTerpilih;
+  final ImagePicker _picker = ImagePicker();
 
   @override
   void initState() {
@@ -70,6 +74,91 @@ class _FormProdukPageState extends State<FormProdukPage> {
     return null;
   }
 
+
+  Future<void> _ambilGambar(ImageSource source) async {
+    try {
+      final XFile? file = await _picker.pickImage(
+        source: source,
+        imageQuality: 75,
+        maxWidth: 1200,
+      );
+      if (file == null) return;
+
+      final bytes = await file.readAsBytes();
+      if (!mounted) return;
+
+      setState(() {
+        _gambarTerpilih = 'base64:${base64Encode(bytes)}';
+      });
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Gagal mengambil foto: $e')),
+      );
+    }
+  }
+
+  Widget _pratinjauGambar() {
+    final gambar = _gambarTerpilih ??
+        ( _isEditMode ? widget.produk!.gambarUrl : '');
+
+    Widget isi;
+    if (gambar.startsWith('base64:')) {
+      isi = Image.memory(
+        base64Decode(gambar.substring(7)),
+        width: double.infinity,
+        height: 190,
+        fit: BoxFit.cover,
+        errorBuilder: (_, __, ___) =>
+            const Center(child: Icon(Icons.broken_image, size: 45)),
+      );
+    } else if (gambar.startsWith('http')) {
+      isi = Image.network(
+        gambar,
+        width: double.infinity,
+        height: 190,
+        fit: BoxFit.cover,
+        errorBuilder: (_, __, ___) =>
+            const Center(child: Icon(Icons.image_not_supported, size: 45)),
+      );
+    } else {
+      isi = const SizedBox(
+        height: 190,
+        child: Center(child: Icon(Icons.add_a_photo, size: 48)),
+      );
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        ClipRRect(
+          borderRadius: BorderRadius.circular(12),
+          child: Container(color: Colors.grey.shade200, child: isi),
+        ),
+        const SizedBox(height: 10),
+        Row(
+          children: [
+            Expanded(
+              child: OutlinedButton.icon(
+                onPressed: () => _ambilGambar(ImageSource.gallery),
+                icon: const Icon(Icons.photo_library_outlined),
+                label: const Text('Galeri'),
+              ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: OutlinedButton.icon(
+                onPressed: () => _ambilGambar(ImageSource.camera),
+                icon: const Icon(Icons.camera_alt_outlined),
+                label: const Text('Kamera'),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 14),
+      ],
+    );
+  }
   Future<void> _simpanKeDatabase() async {
     if (!_formKey.currentState!.validate()) return;
     setState(() => _sedangMenyimpan = true);
@@ -96,7 +185,7 @@ class _FormProdukPageState extends State<FormProdukPage> {
         hargaBeli: beli,
         hargaJual: jual,
         stok: stok,
-        gambarUrl: _isEditMode ? widget.produk!.gambarUrl : 'https://images.unsplash.com/photo-1541167760496-1628856ab772?w=500',
+        gambarUrl: _gambarTerpilih ?? (_isEditMode ? widget.produk!.gambarUrl : 'https://images.unsplash.com/photo-1541167760496-1628856ab772?w=500'),
         diskonPersen: diskon,
       );
 
@@ -274,3 +363,4 @@ class _FormProdukPageState extends State<FormProdukPage> {
     );
   }
 }
+

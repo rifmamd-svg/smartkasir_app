@@ -1,4 +1,7 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter/services.dart';
+
+import '../helpers/thermal_receipt_helper.dart';
 
 import '../helpers/database_helper.dart';
 import '../models/transaksi.dart';
@@ -85,6 +88,89 @@ class _RiwayatPageState extends State<RiwayatPage> {
     return '${date.day} ${bulan[date.month - 1]} ${date.year}';
   }
 
+  Future<void> _cetakUlang(Transaksi transaksi) async {
+    if (transaksi.id == null) return;
+
+    try {
+      final details = await DatabaseHelper.instance.getDetailTransaksi(
+        transaksi.id!,
+      );
+
+      if (!mounted) return;
+
+      await ThermalReceiptHelper.showThermalPreviewDialog(
+        context,
+        transaksi: transaksi,
+        details: details,
+      );
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('Gagal membuka struk: $e')));
+    }
+  }
+
+  Future<void> _eksporCsv() async {
+    try {
+      final daftar = await DatabaseHelper.instance.getAllTransaksi();
+      if (!mounted) return;
+
+      if (daftar.isEmpty) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Belum ada transaksi untuk diekspor.')),
+        );
+        return;
+      }
+
+      final csv = ThermalReceiptHelper.generateCsvReport(daftar);
+
+      await showDialog<void>(
+        context: context,
+        builder: (dialogContext) => AlertDialog(
+          title: const Text('Ekspor Laporan CSV'),
+          content: SizedBox(
+            width: 500,
+            child: SingleChildScrollView(
+              child: SelectableText(
+                csv,
+                style: const TextStyle(fontSize: 11, fontFamily: 'monospace'),
+              ),
+            ),
+          ),
+          actions: [
+            IconButton(
+              tooltip: 'Ekspor laporan CSV',
+              onPressed: _eksporCsv,
+              icon: const Icon(Icons.file_download_outlined),
+            ),
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext),
+              child: const Text('Tutup'),
+            ),
+            FilledButton.icon(
+              icon: const Icon(Icons.copy),
+              label: const Text('Salin CSV'),
+              onPressed: () async {
+                await Clipboard.setData(ClipboardData(text: csv));
+                if (!dialogContext.mounted) return;
+                Navigator.pop(dialogContext);
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(
+                    content: Text('CSV berhasil disalin. Tempelkan di Excel.'),
+                  ),
+                );
+              },
+            ),
+          ],
+        ),
+      );
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('Gagal menyiapkan CSV: $e')));
+    }
+  }
+
   @override
   void dispose() {
     _searchController.dispose();
@@ -98,6 +184,11 @@ class _RiwayatPageState extends State<RiwayatPage> {
         title: const Text('Riwayat Penjualan'),
         centerTitle: true,
         actions: [
+          IconButton(
+            tooltip: 'Ekspor laporan CSV',
+            onPressed: _eksporCsv,
+            icon: const Icon(Icons.file_download_outlined),
+          ),
           IconButton(onPressed: _refresh, icon: const Icon(Icons.refresh)),
         ],
       ),
@@ -334,6 +425,17 @@ class _RiwayatPageState extends State<RiwayatPage> {
                                     _rupiah(item.nominalKembali),
                                   ),
                                   _info('Status', item.statusTransaksi),
+                                  const SizedBox(height: 10),
+                                  SizedBox(
+                                    width: double.infinity,
+                                    child: OutlinedButton.icon(
+                                      onPressed: () => _cetakUlang(item),
+                                      icon: const Icon(Icons.print),
+                                      label: const Text(
+                                        'Cetak Ulang Struk 58mm',
+                                      ),
+                                    ),
+                                  ),
                                   const Divider(),
                                   const Align(
                                     alignment: Alignment.centerLeft,

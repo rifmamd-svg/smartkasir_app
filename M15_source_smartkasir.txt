@@ -1,0 +1,3075 @@
+﻿SUMBER KODE SMARTKASIR UNTUK IMPLEMENTASI M15
+
+
+========== FILE: pubspec.yaml ==========
+name: smartkasir_app
+description: "A new Flutter project."
+# The following line prevents the package from being accidentally published to
+# pub.dev using `flutter pub publish`. This is preferred for private packages.
+publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+
+# The following defines the version and build number for your application.
+# A version number is three numbers separated by dots, like 1.2.43
+# followed by an optional build number separated by a +.
+# Both the version and the builder number may be overridden in flutter
+# build by specifying --build-name and --build-number, respectively.
+# In Android, build-name is used as versionName while build-number used as versionCode.
+# Read more about Android versioning at https://developer.android.com/studio/publish/versioning
+# In iOS, build-name is used as CFBundleShortVersionString while build-number is used as CFBundleVersion.
+# Read more about iOS versioning at
+# https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
+# In Windows, build-name is used as the major, minor, and patch parts
+# of the product and file versions while build-number is used as the build suffix.
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.3
+
+# Dependencies specify other packages that your package needs in order to work.
+# To automatically upgrade your package dependencies to the latest versions
+# consider running `flutter pub upgrade --major-versions`. Alternatively,
+# dependencies can be manually updated by changing the version numbers below to
+# the latest version available on pub.dev. To see which dependencies have newer
+# versions available, run `flutter pub outdated`.
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+
+  # The following adds the Cupertino Icons font to your application.
+  # Use with the CupertinoIcons class for iOS style icons.
+  cupertino_icons: ^1.0.8
+  sqflite: ^2.4.7
+  path: ^1.9.1
+  shared_preferences: ^2.5.6
+  intl: ^0.20.3
+  sqflite_common_ffi: ^2.4.8
+  sqflite_common_ffi_web: ^1.3.2
+  geolocator: ^14.2.0
+  url_launcher: ^6.3.3
+  flutter_localizations:
+    sdk: flutter
+  image_picker: ^1.2.4
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  # The "flutter_lints" package below contains a set of recommended lints to
+  # encourage good coding practices. The lint set provided by the package is
+  # activated in the `analysis_options.yaml` file located at the root of your
+  # package. See that file for information about deactivating specific lint
+  # rules and activating additional ones.
+  flutter_lints: ^6.0.0
+
+# For information on the generic Dart part of this file, see the
+# following page: https://dart.dev/tools/pub/pubspec
+
+# The following section is specific to Flutter packages.
+flutter:
+
+  # The following line ensures that the Material Icons font is
+  # included with your application, so that you can use the icons in
+  # the material Icons class.
+  uses-material-design: true
+
+  # To add assets to your application, add an assets section, like this:
+  # assets:
+  #   - images/a_dot_burr.jpeg
+  #   - images/a_dot_ham.jpeg
+
+  # An image asset can refer to one or more resolution-specific "variants", see
+  # https://flutter.dev/to/resolution-aware-images
+
+  # For details regarding adding assets from package dependencies, see
+  # https://flutter.dev/to/asset-from-package
+
+  # To add custom fonts to your application, add a fonts section here,
+  # in this "flutter" section. Each entry in this list should have a
+  # "family" key with the font family name, and a "fonts" key with a
+  # list giving the asset and other descriptors for the font. For
+  # example:
+  # fonts:
+  #   - family: Schyler
+  #     fonts:
+  #       - asset: fonts/Schyler-Regular.ttf
+  #       - asset: fonts/Schyler-Italic.ttf
+  #         style: italic
+  #   - family: Trajan Pro
+  #     fonts:
+  #       - asset: fonts/TrajanPro.ttf
+  #       - asset: fonts/TrajanPro_Bold.ttf
+  #         weight: 700
+  #
+  # For details regarding fonts from package dependencies,
+  # see https://flutter.dev/to/font-from-package
+
+
+========== FILE: android/app/src/main/AndroidManifest.xml ==========
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.CAMERA"/>
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+    <application
+        android:label="smartkasir_app"
+        android:name="${applicationName}"
+        android:icon="@mipmap/ic_launcher">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:taskAffinity=""
+            android:theme="@style/LaunchTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize">
+            <!-- Specifies an Android theme to apply to this Activity as soon as
+                 the Android process has started. This theme is visible to the user
+                 while the Flutter UI initializes. After that, this theme continues
+                 to determine the Window background behind the Flutter UI. -->
+            <meta-data
+              android:name="io.flutter.embedding.android.NormalTheme"
+              android:resource="@style/NormalTheme"
+              />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <!-- Don't delete the meta-data below.
+             This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
+        <meta-data
+            android:name="flutterEmbedding"
+            android:value="2" />
+    </application>
+    <!-- Required to query activities that can process text, see:
+         https://developer.android.com/training/package-visibility and
+         https://developer.android.com/reference/android/content/Intent#ACTION_PROCESS_TEXT.
+
+         In particular, this is used by the Flutter engine in io.flutter.plugin.text.ProcessTextPlugin. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.PROCESS_TEXT"/>
+            <data android:mimeType="text/plain"/>
+        </intent>
+    </queries>
+</manifest>
+
+
+
+
+========== FILE: lib/models/produk.dart ==========
+class Produk {
+  final int? id;
+  final String kodeProduk;
+  final String nama;
+  final String kategori;
+  final double hargaBeli;
+  final double hargaJual;
+  final int stok;
+  final String gambarUrl;
+  final int diskonPersen;
+
+  const Produk({
+    this.id,
+    required this.kodeProduk,
+    required this.nama,
+    required this.kategori,
+    required this.hargaBeli,
+    required this.hargaJual,
+    required this.stok,
+    required this.gambarUrl,
+    this.diskonPersen = 0,
+  });
+
+  Map<String, dynamic> toMap() => {
+    'id': id,
+    'kode_produk': kodeProduk,
+    'nama_produk': nama,
+    'kategori': kategori,
+    'harga_beli': hargaBeli,
+    'harga_jual': hargaJual,
+    'stok': stok,
+    'gambar_path': gambarUrl,
+    'diskon_persen': diskonPersen,
+    'created_at': DateTime.now().toIso8601String(),
+  };
+
+  factory Produk.fromMap(Map<String, dynamic> map) {
+    return Produk(
+      id: map['id'] as int?,
+      kodeProduk: map['kode_produk'] as String? ?? '',
+      nama: map['nama_produk'] as String? ?? '',
+      kategori: map['kategori'] as String? ?? 'Lainnya',
+      hargaBeli: (map['harga_beli'] as num).toDouble(),
+      hargaJual: (map['harga_jual'] as num).toDouble(),
+      stok: (map['stok'] as num).toInt(),
+      gambarUrl: map['gambar_path'] as String? ?? '',
+      diskonPersen: (map['diskon_persen'] as num?)?.toInt() ?? 0,
+    );
+  }
+}
+
+final List<Produk> produkAwalSQLite = [
+  const Produk(
+    kodeProduk: 'PRD-001',
+    nama: 'Kopi Susu Gula Aren 250ml',
+    kategori: 'Minuman',
+    hargaBeli: 10000,
+    hargaJual: 18000,
+    stok: 24,
+    gambarUrl:
+        'https://images.unsplash.com/photo-1541167760496-1628856ab772?w=500',
+    diskonPersen: 20,
+  ),
+  const Produk(
+    kodeProduk: 'PRD-002',
+    nama: 'Roti Bakar Cokelat Keju',
+    kategori: 'Makanan',
+    hargaBeli: 8000,
+    hargaJual: 15000,
+    stok: 5,
+    gambarUrl:
+        'https://images.unsplash.com/photo-1584776296944-ab6fb57b0bdd?w=500',
+  ),
+  const Produk(
+    kodeProduk: 'PRD-003',
+    nama: 'Matcha Latte Ice',
+    kategori: 'Minuman',
+    hargaBeli: 12000,
+    hargaJual: 22000,
+    stok: 0,
+    gambarUrl:
+        'https://images.unsplash.com/photo-1536256263959-770b48d82b0a?w=500',
+  ),
+  const Produk(
+    kodeProduk: 'PRD-004',
+    nama: 'Nasi Goreng Banjar Spesial',
+    kategori: 'Makanan',
+    hargaBeli: 15000,
+    hargaJual: 25000,
+    stok: 12,
+    gambarUrl:
+        'https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=500',
+    diskonPersen: 10,
+  ),
+  const Produk(
+    kodeProduk: 'PRD-005',
+    nama: 'Keripik Singkong Pedas Manis',
+    kategori: 'Snack',
+    hargaBeli: 6000,
+    hargaJual: 12000,
+    stok: 30,
+    gambarUrl:
+        'https://images.unsplash.com/photo-1566478989037-eec170784d0b?w=500',
+  ),
+  const Produk(
+    kodeProduk: 'PRD-006',
+    nama: 'Pisang Goreng Pasir Crispy',
+    kategori: 'Snack',
+    hargaBeli: 7000,
+    hargaJual: 14000,
+    stok: 8,
+    gambarUrl:
+        'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=500',
+  ),
+];
+
+
+========== FILE: lib/models/transaksi.dart ==========
+class Transaksi {
+  final int? id;
+  final String nomorFaktur;
+  final String tanggalTransaksi;
+  final int idKaryawan;
+  final int? idPelanggan;
+  final int totalItem;
+  final double totalBelanja;
+  final double nominalBayar;
+  final double nominalKembali;
+  final String metodePembayaran;
+  final String statusTransaksi;
+  final String? namaKaryawan;
+  final String? namaPelanggan;
+
+  const Transaksi({
+    this.id,
+    required this.nomorFaktur,
+    required this.tanggalTransaksi,
+    required this.idKaryawan,
+    this.idPelanggan,
+    required this.totalItem,
+    required this.totalBelanja,
+    required this.nominalBayar,
+    required this.nominalKembali,
+    required this.metodePembayaran,
+    this.statusTransaksi = 'SELESAI',
+    this.namaKaryawan,
+    this.namaPelanggan,
+  });
+
+  Map<String, dynamic> toMap() {
+    return {
+      'id': id,
+      'nomor_faktur': nomorFaktur,
+      'tanggal_transaksi': tanggalTransaksi,
+      'id_karyawan': idKaryawan,
+      'id_pelanggan': idPelanggan,
+      'total_item': totalItem,
+      'total_belanja': totalBelanja,
+      'nominal_bayar': nominalBayar,
+      'nominal_kembali': nominalKembali,
+      'metode_pembayaran': metodePembayaran,
+      'status_transaksi': statusTransaksi,
+    };
+  }
+
+  factory Transaksi.fromMap(Map<String, dynamic> map) {
+    return Transaksi(
+      id: map['id'] as int?,
+      nomorFaktur: map['nomor_faktur'] as String,
+      tanggalTransaksi: map['tanggal_transaksi'] as String,
+      idKaryawan: map['id_karyawan'] as int,
+      idPelanggan: map['id_pelanggan'] as int?,
+      totalItem: map['total_item'] as int,
+      totalBelanja: (map['total_belanja'] as num).toDouble(),
+      nominalBayar: (map['nominal_bayar'] as num).toDouble(),
+      nominalKembali: (map['nominal_kembali'] as num).toDouble(),
+      metodePembayaran: map['metode_pembayaran'] as String,
+      statusTransaksi: map['status_transaksi'] as String? ?? 'SELESAI',
+      namaKaryawan: map['nama_karyawan'] as String?,
+      namaPelanggan: map['nama_pelanggan'] as String?,
+    );
+  }
+}
+
+class DetailTransaksi {
+  final int? id;
+  final int idTransaksi;
+  final int idProduk;
+  final String namaProduk;
+  final double hargaSatuan;
+  final int jumlahQty;
+  final double subtotal;
+
+  const DetailTransaksi({
+    this.id,
+    required this.idTransaksi,
+    required this.idProduk,
+    required this.namaProduk,
+    required this.hargaSatuan,
+    required this.jumlahQty,
+    required this.subtotal,
+  });
+
+  Map<String, dynamic> toMap() {
+    return {
+      'id': id,
+      'id_transaksi': idTransaksi,
+      'id_produk': idProduk,
+      'nama_produk': namaProduk,
+      'harga_satuan': hargaSatuan,
+      'jumlah_qty': jumlahQty,
+      'subtotal': subtotal,
+    };
+  }
+
+  factory DetailTransaksi.fromMap(Map<String, dynamic> map) {
+    return DetailTransaksi(
+      id: map['id'] as int?,
+      idTransaksi: map['id_transaksi'] as int,
+      idProduk: map['id_produk'] as int,
+      namaProduk: map['nama_produk'] as String,
+      hargaSatuan: (map['harga_satuan'] as num).toDouble(),
+      jumlahQty: map['jumlah_qty'] as int,
+      subtotal: (map['subtotal'] as num).toDouble(),
+    );
+  }
+}
+
+
+========== FILE: lib/helpers/database_helper.dart ==========
+import 'package:flutter/foundation.dart';
+import 'package:sqflite/sqflite.dart';
+import 'package:path/path.dart';
+import 'package:sqflite_common_ffi_web/sqflite_ffi_web.dart';
+
+import '../models/produk.dart';
+import '../models/karyawan.dart';
+import '../models/pelanggan.dart';
+import '../models/transaksi.dart';
+
+class DatabaseHelper {
+  DatabaseHelper._init();
+
+  static final DatabaseHelper instance = DatabaseHelper._init();
+  static Database? _database;
+
+  Future<Database> get database async {
+    if (_database != null) return _database!;
+    _database = await _initDB('smartkasir.db');
+    return _database!;
+  }
+
+  Future<Database> _initDB(String fileName) async {
+    if (kIsWeb) {
+      databaseFactory = databaseFactoryFfiWeb;
+      return openDatabase(
+        fileName,
+        onConfigure: (db) async {
+          await db.execute('PRAGMA foreign_keys = ON');
+        },
+        version: 4,
+        onCreate: _createDB,
+        onUpgrade: _onUpgrade,
+      );
+    }
+
+    final dbPath = await getDatabasesPath();
+    return openDatabase(
+      join(dbPath, fileName),
+      onConfigure: (db) async {
+        await db.execute('PRAGMA foreign_keys = ON');
+      },
+      version: 4,
+      onCreate: _createDB,
+      onUpgrade: _onUpgrade,
+    );
+  }
+
+  Future<void> _createKaryawanTable(Database db) async {
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS karyawan (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        nama_karyawan TEXT NOT NULL,
+        pin TEXT NOT NULL,
+        peran TEXT NOT NULL
+      )
+    ''');
+
+    final rows = await db.query('karyawan', limit: 1);
+    if (rows.isEmpty) {
+      await db.insert('karyawan', {
+        'nama_karyawan': 'Ahmad',
+        'pin': '1234',
+        'peran': 'Kasir',
+      });
+      await db.insert('karyawan', {
+        'nama_karyawan': 'Siti',
+        'pin': '8888',
+        'peran': 'Manajer',
+      });
+    }
+  }
+
+  Future<void> _createPelangganTable(Database db) async {
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS pelanggan (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        kode_pelanggan TEXT NOT NULL UNIQUE,
+        nama_pelanggan TEXT NOT NULL,
+        nomor_wa TEXT NOT NULL,
+        alamat TEXT NOT NULL,
+        latitude REAL,
+        longitude REAL,
+        created_at TEXT
+      )
+    ''');
+
+    final rows = await db.query('pelanggan', limit: 1);
+    if (rows.isEmpty) {
+      await db.insert('pelanggan', {
+        'kode_pelanggan': 'CUST-0001',
+        'nama_pelanggan': 'Warung Bu Siti',
+        'nomor_wa': '081234567890',
+        'alamat': 'Banjarmasin',
+        'latitude': -3.298280,
+        'longitude': 114.588820,
+        'created_at': DateTime.now().toIso8601String(),
+      });
+
+      await db.insert('pelanggan', {
+        'kode_pelanggan': 'CUST-0002',
+        'nama_pelanggan': 'Budi Santoso',
+        'nomor_wa': '081298765432',
+        'alamat': 'Banjarmasin',
+        'latitude': -3.295410,
+        'longitude': 114.582150,
+        'created_at': DateTime.now().toIso8601String(),
+      });
+    }
+  }
+
+  // TABEL TRANSAKSI - MINGGU 14
+  Future<void> _createTransaksiTables(Database db) async {
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS transaksi (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        nomor_faktur TEXT NOT NULL UNIQUE,
+        tanggal_transaksi TEXT NOT NULL,
+        id_karyawan INTEGER NOT NULL,
+        id_pelanggan INTEGER,
+        total_item INTEGER NOT NULL,
+        total_belanja REAL NOT NULL,
+        nominal_bayar REAL NOT NULL,
+        nominal_kembali REAL NOT NULL,
+        metode_pembayaran TEXT NOT NULL,
+        status_transaksi TEXT NOT NULL DEFAULT 'SELESAI',
+        FOREIGN KEY (id_karyawan) REFERENCES karyawan(id),
+        FOREIGN KEY (id_pelanggan) REFERENCES pelanggan(id)
+          ON DELETE SET NULL
+      )
+    ''');
+
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS detail_transaksi (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        id_transaksi INTEGER NOT NULL,
+        id_produk INTEGER NOT NULL,
+        nama_produk TEXT NOT NULL,
+        harga_satuan REAL NOT NULL,
+        jumlah_qty INTEGER NOT NULL,
+        subtotal REAL NOT NULL,
+        FOREIGN KEY (id_transaksi)
+          REFERENCES transaksi(id) ON DELETE CASCADE,
+        FOREIGN KEY (id_produk) REFERENCES produk(id)
+      )
+    ''');
+  }
+
+  Future<void> _createDB(Database db, int version) async {
+    await db.execute('''
+      CREATE TABLE produk (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        kode_produk TEXT NOT NULL UNIQUE,
+        nama_produk TEXT NOT NULL,
+        kategori TEXT NOT NULL,
+        harga_beli REAL NOT NULL,
+        harga_jual REAL NOT NULL,
+        stok INTEGER NOT NULL,
+        gambar_path TEXT,
+        diskon_persen INTEGER NOT NULL DEFAULT 0,
+        created_at TEXT
+      )
+    ''');
+
+    final batch = db.batch();
+    for (final produk in produkAwalSQLite) {
+      final row = produk.toMap()..remove('id');
+      batch.insert('produk', row, conflictAlgorithm: ConflictAlgorithm.ignore);
+    }
+    await batch.commit(noResult: true);
+
+    await _createKaryawanTable(db);
+    await _createPelangganTable(db);
+    await _createTransaksiTables(db);
+  }
+
+  Future<void> _onUpgrade(Database db, int oldVersion, int newVersion) async {
+    if (oldVersion < 2) {
+      await _createKaryawanTable(db);
+    }
+    if (oldVersion < 3) {
+      await _createPelangganTable(db);
+    }
+    if (oldVersion < 4) {
+      await _createTransaksiTables(db);
+    }
+  }
+
+  // PRODUK - MINGGU 11
+  Future<int> insertProduk(Produk produk) async {
+    final db = await database;
+    final row = produk.toMap()..remove('id');
+    return db.insert('produk', row, conflictAlgorithm: ConflictAlgorithm.abort);
+  }
+
+  Future<List<Produk>> getAllProduk() async {
+    final db = await database;
+    final rows = await db.query('produk', orderBy: 'harga_jual ASC');
+    return rows.map(Produk.fromMap).toList();
+  }
+
+  Future<List<Produk>> getProdukByKategori(String kategori) async {
+    if (kategori == 'Semua') return getAllProduk();
+    final db = await database;
+    final rows = await db.query(
+      'produk',
+      where: 'kategori = ?',
+      whereArgs: [kategori],
+      orderBy: 'harga_jual ASC',
+    );
+    return rows.map(Produk.fromMap).toList();
+  }
+
+  Future<List<Produk>> searchProduk(String keyword) async {
+    final db = await database;
+    final rows = await db.query(
+      'produk',
+      where: 'nama_produk LIKE ?',
+      whereArgs: ['%$keyword%'],
+      orderBy: 'harga_jual ASC',
+    );
+    return rows.map(Produk.fromMap).toList();
+  }
+
+  Future<int> updateProduk(Produk produk) async {
+    if (produk.id == null) {
+      throw ArgumentError('ID produk wajib tersedia.');
+    }
+    final db = await database;
+    final row = produk.toMap()..remove('id');
+    return db.update('produk', row, where: 'id = ?', whereArgs: [produk.id]);
+  }
+
+  Future<int> deleteProduk(int id) async {
+    final db = await database;
+    return db.delete('produk', where: 'id = ?', whereArgs: [id]);
+  }
+
+  // KARYAWAN - MINGGU 12
+  Future<int> insertKaryawan(Karyawan karyawan) async {
+    final db = await database;
+    final row = karyawan.toMap()..remove('id');
+    return db.insert('karyawan', row);
+  }
+
+  Future<List<Karyawan>> getAllKaryawan() async {
+    final db = await database;
+    final rows = await db.query('karyawan', orderBy: 'nama_karyawan ASC');
+    return rows.map(Karyawan.fromMap).toList();
+  }
+
+  Future<int> updateKaryawan(Karyawan karyawan) async {
+    if (karyawan.id == null) {
+      throw ArgumentError('ID karyawan wajib tersedia.');
+    }
+    final db = await database;
+    final row = karyawan.toMap()..remove('id');
+    return db.update(
+      'karyawan',
+      row,
+      where: 'id = ?',
+      whereArgs: [karyawan.id],
+    );
+  }
+
+  Future<int> deleteKaryawan(int id) async {
+    final db = await database;
+    return db.delete('karyawan', where: 'id = ?', whereArgs: [id]);
+  }
+
+  // PELANGGAN - MINGGU 13
+  Future<int> insertPelanggan(Pelanggan pelanggan) async {
+    final db = await database;
+    final row = pelanggan.toMap()..remove('id');
+    return db.insert(
+      'pelanggan',
+      row,
+      conflictAlgorithm: ConflictAlgorithm.abort,
+    );
+  }
+
+  Future<List<Pelanggan>> getAllPelanggan() async {
+    final db = await database;
+    final rows = await db.query('pelanggan', orderBy: 'nama_pelanggan ASC');
+    return rows.map(Pelanggan.fromMap).toList();
+  }
+
+  Future<List<Pelanggan>> searchPelanggan(String keyword) async {
+    final db = await database;
+    final rows = await db.query(
+      'pelanggan',
+      where:
+          'nama_pelanggan LIKE ? OR kode_pelanggan LIKE ? OR nomor_wa LIKE ?',
+      whereArgs: ['%$keyword%', '%$keyword%', '%$keyword%'],
+      orderBy: 'nama_pelanggan ASC',
+    );
+    return rows.map(Pelanggan.fromMap).toList();
+  }
+
+  Future<int> updatePelanggan(Pelanggan pelanggan) async {
+    if (pelanggan.id == null) {
+      throw ArgumentError('ID pelanggan wajib tersedia.');
+    }
+    final db = await database;
+    final row = pelanggan.toMap()..remove('id');
+    return db.update(
+      'pelanggan',
+      row,
+      where: 'id = ?',
+      whereArgs: [pelanggan.id],
+    );
+  }
+
+  Future<int> deletePelanggan(int id) async {
+    final db = await database;
+    return db.delete('pelanggan', where: 'id = ?', whereArgs: [id]);
+  }
+
+  Future<int> countPelanggan() async {
+    final db = await database;
+    final result = await db.rawQuery('SELECT COUNT(*) AS total FROM pelanggan');
+    return Sqflite.firstIntValue(result) ?? 0;
+  }
+
+  // SIMPAN TRANSAKSI DAN POTONG STOK SECARA ATOMIK
+  Future<int> simpanTransaksi(
+    Transaksi transaksi,
+    List<DetailTransaksi> details,
+  ) async {
+    final db = await database;
+
+    if (details.isEmpty) {
+      throw Exception('Keranjang masih kosong.');
+    }
+    if (transaksi.nominalBayar < transaksi.totalBelanja) {
+      throw Exception('Pembayaran tidak mencukupi.');
+    }
+
+    return db.transaction<int>((txn) async {
+      // Validasi seluruh stok sebelum menyimpan nota
+      for (final item in details) {
+        if (item.jumlahQty <= 0) {
+          throw Exception('Jumlah produk tidak valid.');
+        }
+
+        final rows = await txn.query(
+          'produk',
+          columns: ['stok'],
+          where: 'id = ?',
+          whereArgs: [item.idProduk],
+          limit: 1,
+        );
+
+        if (rows.isEmpty) {
+          throw Exception('Produk ${item.namaProduk} tidak ditemukan.');
+        }
+
+        final stok = rows.first['stok'] as int;
+        if (stok < item.jumlahQty) {
+          throw Exception('Stok ${item.namaProduk} tidak mencukupi.');
+        }
+      }
+
+      final nota = transaksi.toMap()..remove('id');
+      final idNota = await txn.insert('transaksi', nota);
+
+      for (final item in details) {
+        await txn.insert('detail_transaksi', {
+          'id_transaksi': idNota,
+          'id_produk': item.idProduk,
+          'nama_produk': item.namaProduk,
+          'harga_satuan': item.hargaSatuan,
+          'jumlah_qty': item.jumlahQty,
+          'subtotal': item.subtotal,
+        });
+
+        final updated = await txn.rawUpdate(
+          'UPDATE produk SET stok = stok - ? WHERE id = ? AND stok >= ?',
+          [item.jumlahQty, item.idProduk, item.jumlahQty],
+        );
+
+        if (updated != 1) {
+          throw Exception('Gagal mengurangi stok ${item.namaProduk}.');
+        }
+      }
+
+      return idNota;
+    });
+  }
+
+  // RIWAYAT TRANSAKSI
+  Future<List<Transaksi>> getAllTransaksi() async {
+    final db = await database;
+    final rows = await db.rawQuery('''
+      SELECT t.*,
+        k.nama_karyawan AS nama_karyawan,
+        p.nama_pelanggan AS nama_pelanggan
+      FROM transaksi t
+      LEFT JOIN karyawan k ON t.id_karyawan = k.id
+      LEFT JOIN pelanggan p ON t.id_pelanggan = p.id
+      ORDER BY t.id DESC
+    ''');
+    return rows.map(Transaksi.fromMap).toList();
+  }
+
+  // DETAIL TRANSAKSI
+  Future<List<DetailTransaksi>> getDetailTransaksi(int idTransaksi) async {
+    final db = await database;
+    final rows = await db.query(
+      'detail_transaksi',
+      where: 'id_transaksi = ?',
+      whereArgs: [idTransaksi],
+      orderBy: 'id ASC',
+    );
+    return rows.map(DetailTransaksi.fromMap).toList();
+  }
+
+  // RINGKASAN OMZET HARI INI
+  Future<Map<String, dynamic>> getRingkasanOmzetHariIni() async {
+    final db = await database;
+    final now = DateTime.now();
+    final tanggal =
+        '${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}';
+
+    final rows = await db.rawQuery(
+      '''
+      SELECT
+        COALESCE(SUM(total_belanja), 0) AS total_omzet,
+        COUNT(*) AS total_transaksi,
+        COALESCE(SUM(total_item), 0) AS total_item_terjual
+      FROM transaksi
+      WHERE tanggal_transaksi LIKE ?
+        AND status_transaksi = 'SELESAI'
+    ''',
+      ['$tanggal%'],
+    );
+
+    return {
+      'total_omzet': (rows.first['total_omzet'] as num).toDouble(),
+      'total_transaksi': rows.first['total_transaksi'] as int,
+      'total_item_terjual': rows.first['total_item_terjual'] as int,
+    };
+  }
+
+  // NOMOR FAKTUR OTOMATIS
+  Future<String> generateNomorFaktur() async {
+    final db = await database;
+    final now = DateTime.now();
+    final tanggal =
+        '${now.year}${now.month.toString().padLeft(2, '0')}${now.day.toString().padLeft(2, '0')}';
+
+    final rows = await db.rawQuery(
+      'SELECT COUNT(*) AS jumlah FROM transaksi WHERE nomor_faktur LIKE ?',
+      ['INV-$tanggal-%'],
+    );
+
+    final jumlah = (rows.first['jumlah'] as int) + 1;
+    return 'INV-$tanggal-${jumlah.toString().padLeft(3, '0')}';
+  }
+}
+
+
+========== FILE: lib/pages/form_produk_page.dart ==========
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'dart:convert';
+import 'package:image_picker/image_picker.dart';
+
+import '../models/produk.dart';
+import '../helpers/database_helper.dart';
+
+class FormProdukPage extends StatefulWidget {
+  final Produk? produk;
+  const FormProdukPage({super.key, this.produk});
+
+  @override
+  State<FormProdukPage> createState() => _FormProdukPageState();
+}
+
+class _FormProdukPageState extends State<FormProdukPage> {
+  final _formKey = GlobalKey<FormState>();
+  final _kodeController = TextEditingController();
+  final _namaController = TextEditingController();
+  final _hargaBeliController = TextEditingController();
+  final _hargaJualController = TextEditingController();
+  final _stokController = TextEditingController();
+  final _diskonController = TextEditingController(text: '0');
+
+  final List<String> _kategoriList = [
+    'Makanan',
+    'Minuman',
+    'Snack',
+    'Lainnya',
+    'Dessert',
+  ];
+  String _kategoriTerpilih = 'Makanan';
+  bool _sedangMenyimpan = false;
+  bool get _isEditMode => widget.produk != null;
+  String? _gambarTerpilih;
+  final ImagePicker _picker = ImagePicker();
+
+  @override
+  void initState() {
+    super.initState();
+    if (_isEditMode) {
+      final p = widget.produk!;
+      _kodeController.text = p.kodeProduk;
+      _namaController.text = p.nama;
+      _kategoriTerpilih = _kategoriList.contains(p.kategori)
+          ? p.kategori
+          : 'Lainnya';
+      _hargaBeliController.text = p.hargaBeli.toInt().toString();
+      _hargaJualController.text = p.hargaJual.toInt().toString();
+      _stokController.text = p.stok.toString();
+      _diskonController.text = p.diskonPersen.toString();
+    } else {
+      _kodeController.text =
+          'PRD-${DateTime.now().millisecondsSinceEpoch.toString().substring(7)}';
+    }
+  }
+
+  @override
+  void dispose() {
+    _kodeController.dispose();
+    _namaController.dispose();
+    _hargaBeliController.dispose();
+    _hargaJualController.dispose();
+    _stokController.dispose();
+    _diskonController.dispose();
+    super.dispose();
+  }
+
+  String? _validasiAngka(String? value, String label) {
+    if (value == null || value.trim().isEmpty) return '$label wajib diisi';
+    final n = int.tryParse(value.trim());
+    if (n == null || n < 0) return '$label harus berupa angka positif';
+    return null;
+  }
+
+
+  Future<void> _ambilGambar(ImageSource source) async {
+    try {
+      final XFile? file = await _picker.pickImage(
+        source: source,
+        imageQuality: 75,
+        maxWidth: 1200,
+      );
+      if (file == null) return;
+
+      final bytes = await file.readAsBytes();
+      if (!mounted) return;
+
+      setState(() {
+        _gambarTerpilih = 'base64:${base64Encode(bytes)}';
+      });
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Gagal mengambil foto: $e')),
+      );
+    }
+  }
+
+  Widget _pratinjauGambar() {
+    final gambar = _gambarTerpilih ??
+        ( _isEditMode ? widget.produk!.gambarUrl : '');
+
+    Widget isi;
+    if (gambar.startsWith('base64:')) {
+      isi = Image.memory(
+        base64Decode(gambar.substring(7)),
+        width: double.infinity,
+        height: 190,
+        fit: BoxFit.cover,
+        errorBuilder: (_, __, ___) =>
+            const Center(child: Icon(Icons.broken_image, size: 45)),
+      );
+    } else if (gambar.startsWith('http')) {
+      isi = Image.network(
+        gambar,
+        width: double.infinity,
+        height: 190,
+        fit: BoxFit.cover,
+        errorBuilder: (_, __, ___) =>
+            const Center(child: Icon(Icons.image_not_supported, size: 45)),
+      );
+    } else {
+      isi = const SizedBox(
+        height: 190,
+        child: Center(child: Icon(Icons.add_a_photo, size: 48)),
+      );
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        ClipRRect(
+          borderRadius: BorderRadius.circular(12),
+          child: Container(color: Colors.grey.shade200, child: isi),
+        ),
+        const SizedBox(height: 10),
+        Row(
+          children: [
+            Expanded(
+              child: OutlinedButton.icon(
+                onPressed: () => _ambilGambar(ImageSource.gallery),
+                icon: const Icon(Icons.photo_library_outlined),
+                label: const Text('Galeri'),
+              ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: OutlinedButton.icon(
+                onPressed: () => _ambilGambar(ImageSource.camera),
+                icon: const Icon(Icons.camera_alt_outlined),
+                label: const Text('Kamera'),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 14),
+      ],
+    );
+  }
+  Future<void> _simpanKeDatabase() async {
+    if (!_formKey.currentState!.validate()) return;
+    setState(() => _sedangMenyimpan = true);
+    try {
+      final beli = double.parse(_hargaBeliController.text.trim());
+      final jual = double.parse(_hargaJualController.text.trim());
+      final stok = int.parse(_stokController.text.trim());
+      final diskon = int.parse(_diskonController.text.trim());
+
+      if (jual <= beli) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Harga jual harus lebih besar dari harga modal.'),
+          ),
+        );
+        return;
+      }
+
+      final data = Produk(
+        id: _isEditMode ? widget.produk!.id : null,
+        kodeProduk: _kodeController.text.trim(),
+        nama: _namaController.text.trim(),
+        kategori: _kategoriTerpilih,
+        hargaBeli: beli,
+        hargaJual: jual,
+        stok: stok,
+        gambarUrl: _gambarTerpilih ?? (_isEditMode ? widget.produk!.gambarUrl : 'https://images.unsplash.com/photo-1541167760496-1628856ab772?w=500'),
+        diskonPersen: diskon,
+      );
+
+      if (_isEditMode) {
+        await DatabaseHelper.instance.updateProduk(data);
+      } else {
+        await DatabaseHelper.instance.insertProduk(data);
+      }
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            _isEditMode
+                ? 'Produk berhasil diperbarui.'
+                : 'Produk berhasil ditambahkan.',
+          ),
+          backgroundColor: Colors.teal,
+        ),
+      );
+      Navigator.pop(context, true);
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('Gagal menyimpan produk: $e')));
+    } finally {
+      if (mounted) setState(() => _sedangMenyimpan = false);
+    }
+  }
+
+  InputDecoration _decoration(String label, IconData icon) => InputDecoration(
+    labelText: label,
+    prefixIcon: Icon(icon),
+    filled: true,
+    fillColor: Colors.white,
+    border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color(0xFFF4F8F7),
+      appBar: AppBar(
+        title: Text(_isEditMode ? 'Edit Data Produk' : 'Tambah Produk Baru'),
+        backgroundColor: Colors.teal.shade700,
+        foregroundColor: Colors.white,
+      ),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(16),
+        child: Form(
+          key: _formKey,
+          child: Column(
+            children: [
+              TextFormField(
+                controller: _kodeController,
+                readOnly: _isEditMode,
+                decoration: _decoration('Kode SKU Produk', Icons.qr_code),
+                validator: (v) =>
+                    v == null || v.trim().isEmpty ? 'Kode wajib diisi' : null,
+              ),
+              const SizedBox(height: 14),
+              TextFormField(
+                controller: _namaController,
+                decoration: _decoration(
+                  'Nama Produk',
+                  Icons.shopping_bag_outlined,
+                ),
+                validator: (v) => v == null || v.trim().isEmpty
+                    ? 'Nama produk wajib diisi'
+                    : null,
+              ),
+              const SizedBox(height: 14),
+              DropdownButtonFormField<String>(
+                value: _kategoriTerpilih,
+                decoration: _decoration(
+                  'Kategori Produk',
+                  Icons.category_outlined,
+                ),
+                items: _kategoriList
+                    .map((k) => DropdownMenuItem(value: k, child: Text(k)))
+                    .toList(),
+                onChanged: (v) {
+                  if (v != null) setState(() => _kategoriTerpilih = v);
+                },
+              ),
+              const SizedBox(height: 14),
+              TextFormField(
+                controller: _hargaBeliController,
+                keyboardType: TextInputType.number,
+                inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                decoration: _decoration(
+                  'Harga Modal (Rp)',
+                  Icons.money_outlined,
+                ),
+                validator: (v) {
+                  final error = _validasiAngka(v, 'Harga modal');
+                  if (error != null) return error;
+                  if (int.parse(v!) <= 0)
+                    return 'Harga modal harus lebih dari 0';
+                  return null;
+                },
+              ),
+              const SizedBox(height: 14),
+              TextFormField(
+                controller: _hargaJualController,
+                keyboardType: TextInputType.number,
+                inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                decoration: _decoration('Harga Jual (Rp)', Icons.price_check),
+                validator: (v) {
+                  final error = _validasiAngka(v, 'Harga jual');
+                  if (error != null) return error;
+                  if (int.parse(v!) <=
+                      (int.tryParse(_hargaBeliController.text) ?? 0)) {
+                    return 'Harga jual harus lebih besar dari modal';
+                  }
+                  return null;
+                },
+              ),
+              const SizedBox(height: 14),
+              TextFormField(
+                controller: _stokController,
+                keyboardType: TextInputType.number,
+                inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                decoration: _decoration(
+                  'Stok Fisik',
+                  Icons.inventory_2_outlined,
+                ),
+                validator: (v) => _validasiAngka(v, 'Stok'),
+              ),
+              const SizedBox(height: 14),
+              TextFormField(
+                controller: _diskonController,
+                keyboardType: TextInputType.number,
+                inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                decoration: _decoration(
+                  'Diskon (%) - Maksimal 50%',
+                  Icons.discount_outlined,
+                ),
+                validator: (v) {
+                  final d = int.tryParse(v ?? '0') ?? 0;
+                  if (d < 0 || d > 50) return 'Diskon maksimal 50%';
+                  return null;
+                },
+              ),
+              const SizedBox(height: 24),
+              SizedBox(
+                width: double.infinity,
+                height: 52,
+                child: ElevatedButton.icon(
+                  onPressed: _sedangMenyimpan ? null : _simpanKeDatabase,
+                  icon: _sedangMenyimpan
+                      ? const SizedBox(
+                          width: 18,
+                          height: 18,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: Colors.white,
+                          ),
+                        )
+                      : Icon(
+                          _isEditMode ? Icons.check_circle_outline : Icons.save,
+                        ),
+                  label: Text(
+                    _isEditMode ? 'PERBARUI DATA PRODUK' : 'SIMPAN PRODUK',
+                  ),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.teal.shade700,
+                    foregroundColor: Colors.white,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+
+
+========== FILE: lib/pages/dashboard_page.dart ==========
+import 'dart:convert';
+import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+
+import '../models/produk.dart';
+import '../helpers/database_helper.dart';
+import 'form_produk_page.dart';
+import 'kelola_pelanggan_page.dart';
+
+class DashboardPage extends StatefulWidget {
+  const DashboardPage({super.key});
+  @override
+  State<DashboardPage> createState() => _DashboardPageState();
+}
+
+class _DashboardPageState extends State<DashboardPage> {
+  final List<String> _kategoriList = [
+    'Semua',
+    'Makanan',
+    'Minuman',
+    'Snack',
+    'Dessert',
+    'Lainnya',
+  ];
+  int _kategoriTerpilih = 0;
+  final _searchController = TextEditingController();
+  String _keywordPencarian = '';
+  late Future<List<Produk>> _produkFuture;
+
+  String _rupiah(double value) => NumberFormat.currency(
+    locale: 'id_ID',
+    symbol: 'Rp ',
+    decimalDigits: 0,
+  ).format(value);
+
+  @override
+  void initState() {
+    super.initState();
+    _produkFuture = DatabaseHelper.instance.getAllProduk();
+  }
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  void _muatDataProduk() {
+    final keyword = _keywordPencarian.trim();
+    setState(() {
+      _produkFuture = keyword.isNotEmpty
+          ? DatabaseHelper.instance.searchProduk(keyword)
+          : DatabaseHelper.instance.getProdukByKategori(
+              _kategoriList[_kategoriTerpilih],
+            );
+    });
+  }
+
+  Future<void> _bukaForm({Produk? produk}) async {
+    final refresh = await Navigator.push<bool>(
+      context,
+      MaterialPageRoute(builder: (_) => FormProdukPage(produk: produk)),
+    );
+    if (refresh == true && mounted) _muatDataProduk();
+  }
+
+  Future<void> _konfirmasiHapus(Produk item) async {
+    final yakin = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Hapus Produk?'),
+        content: Text(
+          'Yakin ingin menghapus "${item.nama}"? Data tidak dapat dipulihkan.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Batal'),
+          ),
+          ElevatedButton(
+            style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text('Hapus', style: TextStyle(color: Colors.white)),
+          ),
+        ],
+      ),
+    );
+    if (yakin == true && item.id != null) {
+      await DatabaseHelper.instance.deleteProduk(item.id!);
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('${item.nama} berhasil dihapus.')));
+      _muatDataProduk();
+    }
+  }
+
+  Widget _badgeStok(int stok) {
+    final bg = stok == 0
+        ? Colors.red.shade100
+        : stok <= 5
+        ? Colors.orange.shade100
+        : Colors.green.shade100;
+    final fg = stok == 0
+        ? Colors.red.shade900
+        : stok <= 5
+        ? Colors.orange.shade900
+        : Colors.green.shade900;
+    final label = stok == 0
+        ? 'Habis'
+        : stok <= 5
+        ? 'Sisa $stok'
+        : 'Stok $stok';
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      decoration: BoxDecoration(
+        color: bg,
+        borderRadius: BorderRadius.circular(6),
+      ),
+      child: Text(
+        label,
+        style: TextStyle(fontSize: 11, color: fg, fontWeight: FontWeight.bold),
+      ),
+    );
+  }
+
+  Widget _kartuProduk(Produk item) => Container(
+    clipBehavior: Clip.antiAlias,
+    decoration: BoxDecoration(
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(14),
+      border: Border.all(color: Colors.grey.shade200),
+      boxShadow: [
+        BoxShadow(
+          color: Colors.black.withValues(alpha: 0.06),
+          blurRadius: 7,
+          offset: const Offset(0, 2),
+        ),
+      ],
+    ),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Stack(
+          children: [
+            Image.network(
+              item.gambarUrl,
+              height: 105,
+              width: double.infinity,
+              fit: BoxFit.cover,
+              errorBuilder: (_, __, ___) => Container(
+                height: 105,
+                color: Colors.grey.shade200,
+                child: const Center(child: Icon(Icons.fastfood, size: 36)),
+              ),
+            ),
+            if (item.diskonPersen > 0)
+              Positioned(
+                top: 7,
+                left: 7,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 7,
+                    vertical: 4,
+                  ),
+                  decoration: BoxDecoration(
+                    color: Colors.red,
+                    borderRadius: BorderRadius.circular(5),
+                  ),
+                  child: Text(
+                    'PROMO ${item.diskonPersen}%',
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 10,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(9, 7, 9, 0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                item.nama,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  fontWeight: FontWeight.bold,
+                  fontSize: 13,
+                ),
+              ),
+              const SizedBox(height: 5),
+              _badgeStok(item.stok),
+              const SizedBox(height: 4),
+              Text(
+                _rupiah(item.hargaJual),
+                style: TextStyle(
+                  color: Colors.teal.shade800,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ],
+          ),
+        ),
+        const Spacer(),
+        Container(
+          color: Colors.grey.shade50,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            children: [
+              IconButton(
+                tooltip: 'Edit produk',
+                visualDensity: VisualDensity.compact,
+                onPressed: () => _bukaForm(produk: item),
+                icon: Icon(
+                  Icons.edit_outlined,
+                  color: Colors.teal.shade800,
+                  size: 20,
+                ),
+              ),
+              IconButton(
+                tooltip: 'Hapus produk',
+                visualDensity: VisualDensity.compact,
+                onPressed: () => _konfirmasiHapus(item),
+                icon: const Icon(
+                  Icons.delete_outline,
+                  color: Colors.red,
+                  size: 20,
+                ),
+              ),
+              IconButton(
+                tooltip: 'Pilih untuk transaksi',
+                visualDensity: VisualDensity.compact,
+                onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text('${item.nama} dipilih untuk transaksi.'),
+                  ),
+                ),
+                icon: Icon(
+                  Icons.add_shopping_cart,
+                  color: Colors.teal.shade800,
+                  size: 20,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    ),
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color(0xFFF4F8F7),
+      appBar: AppBar(
+        title: const Row(
+          children: [
+            Icon(Icons.point_of_sale, color: Color(0xFFFFD166)),
+            SizedBox(width: 8),
+            Text('SmartKasir', style: TextStyle(fontWeight: FontWeight.bold)),
+          ],
+        ),
+        backgroundColor: Colors.teal.shade700,
+        foregroundColor: Colors.white,
+        actions: [
+          IconButton(
+            tooltip: 'Tambah produk',
+            onPressed: () => _bukaForm(),
+            icon: const Icon(Icons.add_circle_outline),
+          ),
+        ],
+      ),
+      body: Column(
+        children: [
+          Container(
+            width: double.infinity,
+            margin: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                colors: [Colors.teal.shade500, Colors.teal.shade800],
+              ),
+              borderRadius: BorderRadius.circular(16),
+            ),
+            child: const Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Master Produk SmartKasir',
+                      style: TextStyle(color: Colors.white70),
+                    ),
+                    SizedBox(height: 5),
+                    Text(
+                      'Kelola katalog & stok toko',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ],
+                ),
+                Icon(Icons.inventory_2_outlined, color: Colors.white, size: 38),
+              ],
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Card(
+              color: Colors.teal.shade50,
+              child: ListTile(
+                leading: const CircleAvatar(
+                  backgroundColor: Colors.teal,
+                  child: Icon(Icons.people_alt, color: Colors.white),
+                ),
+                title: const Text(
+                  'Kelola Pelanggan',
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
+                subtitle: const Text('Master pelanggan dan lokasi GPS'),
+                trailing: const Icon(Icons.arrow_forward_ios, size: 16),
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => const KelolaPelangganPage(),
+                    ),
+                  );
+                },
+              ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: TextField(
+              controller: _searchController,
+              onChanged: (value) {
+                _keywordPencarian = value;
+                _muatDataProduk();
+              },
+              decoration: InputDecoration(
+                hintText: 'Cari nama produk...',
+                prefixIcon: const Icon(Icons.search),
+                suffixIcon: _keywordPencarian.isEmpty
+                    ? null
+                    : IconButton(
+                        onPressed: () {
+                          _searchController.clear();
+                          _keywordPencarian = '';
+                          _muatDataProduk();
+                        },
+                        icon: const Icon(Icons.clear),
+                      ),
+                filled: true,
+                fillColor: Colors.white,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          SizedBox(
+            height: 40,
+            child: ListView.builder(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              itemCount: _kategoriList.length,
+              itemBuilder: (_, index) {
+                final selected = _kategoriTerpilih == index;
+                return Padding(
+                  padding: const EdgeInsets.only(right: 8),
+                  child: ChoiceChip(
+                    label: Text(_kategoriList[index]),
+                    selected: selected,
+                    selectedColor: Colors.teal.shade700,
+                    labelStyle: TextStyle(
+                      color: selected ? Colors.white : Colors.black87,
+                    ),
+                    onSelected: (_) {
+                      setState(() {
+                        _kategoriTerpilih = index;
+                        _searchController.clear();
+                        _keywordPencarian = '';
+                      });
+                      _muatDataProduk();
+                    },
+                  ),
+                );
+              },
+            ),
+          ),
+          const SizedBox(height: 10),
+          Expanded(
+            child: FutureBuilder<List<Produk>>(
+              future: _produkFuture,
+              builder: (context, snapshot) {
+                if (snapshot.connectionState == ConnectionState.waiting) {
+                  return const Center(child: CircularProgressIndicator());
+                }
+                if (snapshot.hasError)
+                  return Center(
+                    child: Padding(
+                      padding: const EdgeInsets.all(20),
+                      child: Text(
+                        'Gagal memuat database:\n${snapshot.error}',
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
+                  );
+                final items = snapshot.data ?? [];
+                if (items.isEmpty)
+                  return const Center(child: Text('Produk tidak ditemukan.'));
+                return GridView.builder(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 90),
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    mainAxisExtent: 235,
+                    crossAxisSpacing: 12,
+                    mainAxisSpacing: 12,
+                  ),
+                  itemCount: items.length,
+                  itemBuilder: (_, index) => _kartuProduk(items[index]),
+                );
+              },
+            ),
+          ),
+        ],
+      ),
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () => _bukaForm(),
+        backgroundColor: Colors.teal.shade700,
+        foregroundColor: Colors.white,
+        icon: const Icon(Icons.add),
+        label: const Text('Tambah Produk'),
+      ),
+    );
+  }
+}
+
+
+
+========== FILE: lib/pages/pos_page.dart ==========
+import 'package:material_ui/material_ui.dart';
+import 'package:intl/intl.dart';
+
+import '../helpers/database_helper.dart';
+import '../models/produk.dart';
+import '../models/pelanggan.dart';
+import '../models/karyawan.dart';
+import '../models/cart_item.dart';
+import '../models/transaksi.dart';
+
+class PosPage extends StatefulWidget {
+  const PosPage({super.key});
+
+  @override
+  State<PosPage> createState() => _PosPageState();
+}
+
+class _PosPageState extends State<PosPage> {
+  final DatabaseHelper _db = DatabaseHelper.instance;
+  final TextEditingController _bayarController = TextEditingController();
+
+  final NumberFormat _rupiah = NumberFormat.currency(
+    locale: 'id_ID',
+    symbol: 'Rp ',
+    decimalDigits: 0,
+  );
+
+  List<Produk> _produk = [];
+  List<Pelanggan> _pelanggan = [];
+  List<Karyawan> _karyawan = [];
+  final List<CartItem> _keranjang = [];
+
+  int? _kasirId;
+  int? _pelangganId;
+  String _metodePembayaran = 'Tunai';
+
+  bool _loading = true;
+  bool _saving = false;
+  String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadData();
+  }
+
+  @override
+  void dispose() {
+    _bayarController.dispose();
+    super.dispose();
+  }
+
+  double _hargaFinal(Produk produk) {
+    return produk.hargaJual * (100 - produk.diskonPersen) / 100;
+  }
+
+  int get _totalItem {
+    return _keranjang.fold(0, (total, item) => total + item.kuantiti);
+  }
+
+  double get _totalBelanja {
+    return _keranjang.fold(0, (total, item) => total + item.subtotal);
+  }
+
+  double get _nominalBayar {
+    final angka = _bayarController.text.replaceAll(RegExp(r'[^0-9]'), '');
+    return double.tryParse(angka) ?? 0;
+  }
+
+  double get _kembalian {
+    final hasil = _nominalBayar - _totalBelanja;
+    return hasil > 0 ? hasil : 0;
+  }
+
+  Future<void> _loadData() async {
+    try {
+      final hasilProduk = await _db.getAllProduk();
+      final hasilPelanggan = await _db.getAllPelanggan();
+      final hasilKaryawan = await _db.getAllKaryawan();
+
+      if (!mounted) return;
+
+      setState(() {
+        _produk = hasilProduk;
+        _pelanggan = hasilPelanggan;
+        _karyawan = hasilKaryawan;
+
+        if (_kasirId == null && _karyawan.isNotEmpty) {
+          _kasirId = _karyawan.first.id;
+        }
+
+        _loading = false;
+        _error = null;
+      });
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _loading = false;
+        _error = e.toString();
+      });
+    }
+  }
+
+  void _tambahProduk(Produk produk) {
+    if (produk.id == null || produk.stok <= 0) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Stok produk habis atau ID tidak tersedia.'),
+        ),
+      );
+      return;
+    }
+
+    final index = _keranjang.indexWhere((item) => item.produk.id == produk.id);
+
+    setState(() {
+      if (index >= 0) {
+        if (!_keranjang[index].tambahKuantiti()) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('Jumlah melebihi stok tersedia.')),
+          );
+        }
+      } else {
+        _keranjang.add(CartItem(produk: produk));
+      }
+    });
+  }
+
+  void _ubahJumlah(CartItem item, int perubahan) {
+    setState(() {
+      if (perubahan > 0) {
+        if (!item.tambahKuantiti()) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('Jumlah melebihi stok tersedia.')),
+          );
+        }
+      } else if (!item.kurangiKuantiti()) {
+        _keranjang.remove(item);
+      }
+    });
+  }
+
+  void _hapusItem(CartItem item) {
+    setState(() {
+      _keranjang.remove(item);
+    });
+  }
+
+  Future<void> _simpanTransaksi() async {
+    if (_keranjang.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Keranjang belanja masih kosong.')),
+      );
+      return;
+    }
+
+    if (_kasirId == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Pilih kasir terlebih dahulu.')),
+      );
+      return;
+    }
+
+    if (_nominalBayar < _totalBelanja) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Pembayaran belum mencukupi.')),
+      );
+      return;
+    }
+
+    setState(() => _saving = true);
+
+    try {
+      final nomorFaktur = await _db.generateNomorFaktur();
+
+      final nota = Transaksi(
+        nomorFaktur: nomorFaktur,
+        tanggalTransaksi: DateTime.now().toIso8601String(),
+        idKaryawan: _kasirId!,
+        idPelanggan: _pelangganId,
+        totalItem: _totalItem,
+        totalBelanja: _totalBelanja,
+        nominalBayar: _nominalBayar,
+        nominalKembali: _kembalian,
+        metodePembayaran: _metodePembayaran,
+        statusTransaksi: 'SELESAI',
+      );
+
+      final details = _keranjang.map((item) {
+        return DetailTransaksi(
+          idTransaksi: 0,
+          idProduk: item.produk.id!,
+          namaProduk: item.produk.nama,
+          hargaSatuan: _hargaFinal(item.produk),
+          jumlahQty: item.kuantiti,
+          subtotal: item.subtotal,
+        );
+      }).toList();
+
+      final idNota = await _db.simpanTransaksi(nota, details);
+
+      if (!mounted) return;
+
+      final totalSelesai = _totalBelanja;
+      final bayarSelesai = _nominalBayar;
+      final kembaliSelesai = _kembalian;
+
+      await showDialog<void>(
+        context: context,
+        builder: (dialogContext) {
+          return AlertDialog(
+            icon: const Icon(Icons.check_circle, color: Colors.green, size: 48),
+            title: const Text('Transaksi Berhasil!'),
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('No. Faktur: $nomorFaktur'),
+                const Divider(),
+                _barisNota('Total Belanja', totalSelesai),
+                _barisNota('Uang Dibayar', bayarSelesai),
+                _barisNota('Kembalian', kembaliSelesai),
+                const SizedBox(height: 8),
+                Text(
+                  'ID Transaksi: $idNota',
+                  style: const TextStyle(fontSize: 12, color: Colors.grey),
+                ),
+              ],
+            ),
+            actions: [
+              FilledButton(
+                onPressed: () => Navigator.pop(dialogContext),
+                child: const Text('Selesai'),
+              ),
+            ],
+          );
+        },
+      );
+
+      if (!mounted) return;
+
+      setState(() {
+        _keranjang.clear();
+        _bayarController.clear();
+        _pelangganId = null;
+        _saving = false;
+      });
+
+      await _loadData();
+
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Transaksi tersimpan dan stok berhasil diperbarui.'),
+          backgroundColor: Colors.green,
+        ),
+      );
+    } catch (e) {
+      if (!mounted) return;
+
+      setState(() => _saving = false);
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Transaksi gagal: $e'),
+          backgroundColor: Colors.red,
+        ),
+      );
+
+      await _loadData();
+    }
+  }
+
+  Widget _barisNota(String label, double nilai) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(label),
+          Text(
+            _rupiah.format(nilai),
+            style: const TextStyle(fontWeight: FontWeight.bold),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _bagianProduk() {
+    final tersedia = _produk.where((p) => p.stok > 0).toList();
+
+    if (tersedia.isEmpty) {
+      return const Center(
+        child: Padding(
+          padding: EdgeInsets.all(20),
+          child: Text('Tidak ada produk dengan stok tersedia.'),
+        ),
+      );
+    }
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final kolom = constraints.maxWidth > 650 ? 3 : 2;
+
+        return GridView.builder(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          itemCount: tersedia.length,
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: kolom,
+            childAspectRatio: 1.15,
+            crossAxisSpacing: 10,
+            mainAxisSpacing: 10,
+          ),
+          itemBuilder: (context, index) {
+            final produk = tersedia[index];
+            final jumlah = _keranjang
+                .where((item) => item.produk.id == produk.id)
+                .fold<int>(0, (total, item) => total + item.kuantiti);
+
+            return Card(
+              clipBehavior: Clip.antiAlias,
+              elevation: 1,
+              child: InkWell(
+                onTap: () => _tambahProduk(produk),
+                child: Padding(
+                  padding: const EdgeInsets.all(10),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: Center(
+                          child: produk.gambarUrl.startsWith('http')
+                              ? Image.network(
+                                  produk.gambarUrl,
+                                  fit: BoxFit.contain,
+                                  errorBuilder: (_, __, ___) => const Icon(
+                                    Icons.inventory_2,
+                                    size: 38,
+                                    color: Colors.teal,
+                                  ),
+                                )
+                              : const Icon(
+                                  Icons.inventory_2,
+                                  size: 38,
+                                  color: Colors.teal,
+                                ),
+                        ),
+                      ),
+                      Text(
+                        produk.nama,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 12,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        _rupiah.format(_hargaFinal(produk)),
+                        style: const TextStyle(
+                          color: Colors.teal,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            'Stok ${produk.stok}',
+                            style: const TextStyle(fontSize: 11),
+                          ),
+                          if (jumlah > 0)
+                            CircleAvatar(
+                              radius: 12,
+                              backgroundColor: Colors.teal,
+                              child: Text(
+                                '$jumlah',
+                                style: const TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 11,
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            );
+          },
+        );
+      },
+    );
+  }
+
+  Widget _bagianKeranjang() {
+    return Card(
+      elevation: 1,
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                const Icon(Icons.shopping_cart, color: Colors.teal),
+                const SizedBox(width: 8),
+                const Expanded(
+                  child: Text(
+                    'Keranjang Belanja',
+                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                  ),
+                ),
+                Text('$_totalItem item'),
+                IconButton(
+                  tooltip: 'Kosongkan keranjang',
+                  onPressed: _keranjang.isEmpty
+                      ? null
+                      : () => setState(() => _keranjang.clear()),
+                  icon: const Icon(Icons.delete_outline, color: Colors.red),
+                ),
+              ],
+            ),
+            const Divider(),
+            if (_keranjang.isEmpty)
+              const Padding(
+                padding: EdgeInsets.all(18),
+                child: Center(child: Text('Belum ada produk dipilih.')),
+              )
+            else
+              ..._keranjang.map((item) {
+                return ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(
+                    item.produk.nama,
+                    style: const TextStyle(fontSize: 13),
+                  ),
+                  subtitle: Text(
+                    '${_rupiah.format(_hargaFinal(item.produk))} Ã— ${item.kuantiti} = ${_rupiah.format(item.subtotal)}',
+                    style: const TextStyle(fontSize: 11),
+                  ),
+                  trailing: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      IconButton(
+                        onPressed: () => _ubahJumlah(item, -1),
+                        icon: const Icon(Icons.remove_circle_outline),
+                      ),
+                      Text('${item.kuantiti}'),
+                      IconButton(
+                        onPressed: () => _ubahJumlah(item, 1),
+                        icon: const Icon(Icons.add_circle_outline),
+                      ),
+                      IconButton(
+                        onPressed: () => _hapusItem(item),
+                        icon: const Icon(
+                          Icons.delete_outline,
+                          color: Colors.red,
+                        ),
+                      ),
+                    ],
+                  ),
+                );
+              }),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _bagianPembayaran() {
+    return Card(
+      elevation: 1,
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
+              'Informasi Pembayaran',
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 12),
+
+            DropdownButtonFormField<int>(
+              value: _kasirId,
+              decoration: const InputDecoration(
+                labelText: 'Pilih Kasir',
+                prefixIcon: Icon(Icons.person),
+                border: OutlineInputBorder(),
+              ),
+              items: _karyawan
+                  .where((k) => k.id != null)
+                  .map(
+                    (k) => DropdownMenuItem<int>(
+                      value: k.id!,
+                      child: Text(k.namaKaryawan),
+                    ),
+                  )
+                  .toList(),
+              onChanged: (value) {
+                setState(() => _kasirId = value);
+              },
+            ),
+
+            const SizedBox(height: 12),
+
+            DropdownButtonFormField<int?>(
+              value: _pelangganId,
+              decoration: const InputDecoration(
+                labelText: 'Pelanggan (Opsional)',
+                prefixIcon: Icon(Icons.people_outline),
+                border: OutlineInputBorder(),
+              ),
+              items: [
+                const DropdownMenuItem<int?>(
+                  value: null,
+                  child: Text('Pelanggan Umum'),
+                ),
+                ..._pelanggan
+                    .where((p) => p.id != null)
+                    .map(
+                      (p) => DropdownMenuItem<int?>(
+                        value: p.id,
+                        child: Text(p.namaPelanggan),
+                      ),
+                    ),
+              ],
+              onChanged: (value) {
+                setState(() => _pelangganId = value);
+              },
+            ),
+
+            const SizedBox(height: 12),
+
+            DropdownButtonFormField<String>(
+              value: _metodePembayaran,
+              decoration: const InputDecoration(
+                labelText: 'Metode Pembayaran',
+                prefixIcon: Icon(Icons.payment),
+                border: OutlineInputBorder(),
+              ),
+              items: const [
+                DropdownMenuItem(value: 'Tunai', child: Text('Tunai')),
+                DropdownMenuItem(value: 'Transfer', child: Text('Transfer')),
+                DropdownMenuItem(value: 'QRIS', child: Text('QRIS')),
+                DropdownMenuItem(value: 'Debit', child: Text('Kartu Debit')),
+              ],
+              onChanged: (value) {
+                if (value != null) {
+                  setState(() => _metodePembayaran = value);
+                }
+              },
+            ),
+
+            const SizedBox(height: 12),
+
+            TextField(
+              controller: _bayarController,
+              keyboardType: TextInputType.number,
+              decoration: const InputDecoration(
+                labelText: 'Nominal Pembayaran',
+                prefixText: 'Rp ',
+                prefixIcon: Icon(Icons.payments_outlined),
+                border: OutlineInputBorder(),
+                hintText: 'Masukkan nominal pembayaran',
+              ),
+              onChanged: (_) => setState(() {}),
+            ),
+
+            const SizedBox(height: 14),
+
+            _barisNota('Total Belanja', _totalBelanja),
+            _barisNota('Uang Dibayar', _nominalBayar),
+            const Divider(),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                const Text(
+                  'Kembalian',
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                ),
+                Text(
+                  _rupiah.format(_kembalian),
+                  style: const TextStyle(
+                    color: Colors.teal,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 18,
+                  ),
+                ),
+              ],
+            ),
+
+            const SizedBox(height: 16),
+
+            SizedBox(
+              width: double.infinity,
+              height: 48,
+              child: FilledButton.icon(
+                onPressed: _saving || _keranjang.isEmpty
+                    ? null
+                    : _simpanTransaksi,
+                icon: _saving
+                    ? const SizedBox(
+                        height: 18,
+                        width: 18,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: Colors.white,
+                        ),
+                      )
+                    : const Icon(Icons.check_circle_outline),
+                label: Text(_saving ? 'Menyimpan...' : 'PROSES TRANSAKSI'),
+                style: FilledButton.styleFrom(backgroundColor: Colors.teal),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Transaksi Kasir POS'),
+        backgroundColor: Colors.teal,
+        foregroundColor: Colors.white,
+        actions: [
+          IconButton(
+            tooltip: 'Muat ulang data',
+            onPressed: _loadData,
+            icon: const Icon(Icons.refresh),
+          ),
+        ],
+      ),
+      body: _loading
+          ? const Center(child: CircularProgressIndicator())
+          : _error != null
+          ? Center(
+              child: Padding(
+                padding: const EdgeInsets.all(20),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(
+                      Icons.error_outline,
+                      color: Colors.red,
+                      size: 42,
+                    ),
+                    const SizedBox(height: 12),
+                    Text(_error!),
+                    const SizedBox(height: 12),
+                    FilledButton(
+                      onPressed: _loadData,
+                      child: const Text('Coba Lagi'),
+                    ),
+                  ],
+                ),
+              ),
+            )
+          : RefreshIndicator(
+              onRefresh: _loadData,
+              child: ListView(
+                padding: const EdgeInsets.all(12),
+                children: [
+                  const Text(
+                    'Pilih Produk',
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                  ),
+                  const SizedBox(height: 10),
+                  _bagianProduk(),
+                  const SizedBox(height: 18),
+                  _bagianKeranjang(),
+                  const SizedBox(height: 12),
+                  _bagianPembayaran(),
+                  const SizedBox(height: 30),
+                ],
+              ),
+            ),
+    );
+  }
+}
+
+
+========== FILE: lib/pages/riwayat_page.dart ==========
+import 'package:material_ui/material_ui.dart';
+
+import '../helpers/database_helper.dart';
+import '../models/transaksi.dart';
+
+class RiwayatPage extends StatefulWidget {
+  const RiwayatPage({super.key});
+
+  @override
+  State<RiwayatPage> createState() => _RiwayatPageState();
+}
+
+class _RiwayatPageState extends State<RiwayatPage> {
+  final TextEditingController _searchController = TextEditingController();
+  late Future<List<Transaksi>> _futureTransaksi;
+  late Future<Map<String, dynamic>> _futureRingkasan;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadTransaksi();
+    _loadRingkasan();
+  }
+
+  void _loadTransaksi() {
+    _futureTransaksi = DatabaseHelper.instance.getAllTransaksi();
+  }
+
+  void _loadRingkasan() {
+    _futureRingkasan = _ambilRingkasan();
+  }
+
+  Future<Map<String, dynamic>> _ambilRingkasan() async {
+    final db = await DatabaseHelper.instance.database;
+    final tanggal = DateTime.now().toIso8601String().substring(0, 10);
+
+    final hasil = await db.rawQuery(
+      '''
+      SELECT
+        COALESCE(SUM(total_belanja), 0) AS total_omzet,
+        COUNT(*) AS total_transaksi,
+        COALESCE(SUM(total_item), 0) AS total_item
+      FROM transaksi
+      WHERE tanggal_transaksi LIKE ?
+      AND status_transaksi = 'SELESAI'
+    ''',
+      ['$tanggal%'],
+    );
+
+    return hasil.first;
+  }
+
+  Future<void> _refresh() async {
+    setState(() {
+      _loadTransaksi();
+      _loadRingkasan();
+    });
+    await _futureTransaksi;
+    await _futureRingkasan;
+  }
+
+  String _rupiah(double value) {
+    return 'Rp ${value.toStringAsFixed(0).replaceAllMapped(RegExp(r'(\d)(?=(\d{3})+(?!\d))'), (match) => '${match[1]}.')}';
+  }
+
+  String _formatTanggal(String value) {
+    final date = DateTime.tryParse(value);
+    if (date == null) return value;
+
+    const bulan = [
+      'Januari',
+      'Februari',
+      'Maret',
+      'April',
+      'Mei',
+      'Juni',
+      'Juli',
+      'Agustus',
+      'September',
+      'Oktober',
+      'November',
+      'Desember',
+    ];
+
+    return '${date.day} ${bulan[date.month - 1]} ${date.year}';
+  }
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Riwayat Penjualan'),
+        centerTitle: true,
+        actions: [
+          IconButton(onPressed: _refresh, icon: const Icon(Icons.refresh)),
+        ],
+      ),
+      body: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.all(12),
+            child: TextField(
+              controller: _searchController,
+              onChanged: (_) => setState(() {}),
+              decoration: InputDecoration(
+                hintText: 'Cari nomor faktur atau pelanggan...',
+                prefixIcon: const Icon(Icons.search),
+                suffixIcon: IconButton(
+                  onPressed: () {
+                    _searchController.clear();
+                    setState(() {});
+                  },
+                  icon: const Icon(Icons.close),
+                ),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+              ),
+            ),
+          ),
+          FutureBuilder<Map<String, dynamic>>(
+            future: _futureRingkasan,
+            builder: (context, snapshot) {
+              if (snapshot.connectionState == ConnectionState.waiting) {
+                return const Padding(
+                  padding: EdgeInsets.all(12),
+                  child: LinearProgressIndicator(),
+                );
+              }
+
+              if (snapshot.hasError) {
+                return Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: Text('Gagal memuat laporan: ${snapshot.error}'),
+                );
+              }
+
+              final ringkasan = snapshot.data ?? {};
+              final omzet = (ringkasan['total_omzet'] as num?)?.toDouble() ?? 0;
+              final jumlahTransaksi =
+                  (ringkasan['total_transaksi'] as num?)?.toInt() ?? 0;
+              final jumlahItem =
+                  (ringkasan['total_item'] as num?)?.toInt() ?? 0;
+
+              return Card(
+                margin: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+                color: Colors.teal.shade50,
+                child: Padding(
+                  padding: const EdgeInsets.all(14),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          const Icon(Icons.analytics, color: Colors.teal),
+                          const SizedBox(width: 8),
+                          const Text(
+                            'Ringkasan Penjualan Hari Ini',
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 15,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 14),
+                      Text(
+                        _rupiah(omzet),
+                        style: const TextStyle(
+                          fontSize: 24,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.teal,
+                        ),
+                      ),
+                      const Text(
+                        'Total Omzet Hari Ini',
+                        style: TextStyle(color: Colors.black54),
+                      ),
+                      const Divider(height: 22),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Column(
+                              children: [
+                                const Icon(
+                                  Icons.receipt_long,
+                                  color: Colors.teal,
+                                ),
+                                const SizedBox(height: 5),
+                                Text(
+                                  '$jumlahTransaksi',
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 18,
+                                  ),
+                                ),
+                                const Text(
+                                  'Transaksi',
+                                  style: TextStyle(fontSize: 12),
+                                ),
+                              ],
+                            ),
+                          ),
+                          Expanded(
+                            child: Column(
+                              children: [
+                                const Icon(
+                                  Icons.shopping_bag,
+                                  color: Colors.teal,
+                                ),
+                                const SizedBox(height: 5),
+                                Text(
+                                  '$jumlahItem',
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 18,
+                                  ),
+                                ),
+                                const Text(
+                                  'Item Terjual',
+                                  style: TextStyle(fontSize: 12),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            },
+          ),
+          Expanded(
+            child: FutureBuilder<List<Transaksi>>(
+              future: _futureTransaksi,
+              builder: (context, snapshot) {
+                if (snapshot.connectionState == ConnectionState.waiting) {
+                  return const Center(child: CircularProgressIndicator());
+                }
+
+                if (snapshot.hasError) {
+                  return Center(
+                    child: Text('Gagal memuat data: ${snapshot.error}'),
+                  );
+                }
+
+                final semua = snapshot.data ?? [];
+                final keyword = _searchController.text.toLowerCase();
+
+                final data = semua.where((item) {
+                  return item.nomorFaktur.toLowerCase().contains(keyword) ||
+                      (item.namaPelanggan ?? '').toLowerCase().contains(
+                        keyword,
+                      ) ||
+                      (item.namaKaryawan ?? '').toLowerCase().contains(keyword);
+                }).toList();
+
+                if (data.isEmpty) {
+                  return Center(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        const Icon(
+                          Icons.receipt_long_outlined,
+                          size: 65,
+                          color: Colors.grey,
+                        ),
+                        const SizedBox(height: 12),
+                        Text(
+                          semua.isEmpty
+                              ? 'Belum ada transaksi penjualan.'
+                              : 'Transaksi tidak ditemukan.',
+                        ),
+                      ],
+                    ),
+                  );
+                }
+
+                return RefreshIndicator(
+                  onRefresh: _refresh,
+                  child: ListView.builder(
+                    padding: const EdgeInsets.all(12),
+                    itemCount: data.length,
+                    itemBuilder: (context, index) {
+                      final item = data[index];
+
+                      return Card(
+                        margin: const EdgeInsets.only(bottom: 10),
+                        child: ExpansionTile(
+                          leading: CircleAvatar(
+                            backgroundColor: Colors.teal.shade50,
+                            child: const Icon(
+                              Icons.receipt_long,
+                              color: Colors.teal,
+                            ),
+                          ),
+                          title: Text(
+                            item.nomorFaktur,
+                            style: const TextStyle(fontWeight: FontWeight.bold),
+                          ),
+                          subtitle: Text(
+                            '${_formatTanggal(item.tanggalTransaksi)}\n'
+                            'Pelanggan: ${item.namaPelanggan ?? 'Umum'}',
+                          ),
+                          children: [
+                            const Divider(),
+                            Padding(
+                              padding: const EdgeInsets.all(12),
+                              child: Column(
+                                children: [
+                                  _info('Kasir', item.namaKaryawan ?? '-'),
+                                  _info(
+                                    'Metode pembayaran',
+                                    item.metodePembayaran,
+                                  ),
+                                  _info('Jumlah item', '${item.totalItem}'),
+                                  _info(
+                                    'Total belanja',
+                                    _rupiah(item.totalBelanja),
+                                  ),
+                                  _info(
+                                    'Uang dibayar',
+                                    _rupiah(item.nominalBayar),
+                                  ),
+                                  _info(
+                                    'Kembalian',
+                                    _rupiah(item.nominalKembali),
+                                  ),
+                                  _info('Status', item.statusTransaksi),
+                                  const Divider(),
+                                  const Align(
+                                    alignment: Alignment.centerLeft,
+                                    child: Text(
+                                      'Detail Produk',
+                                      style: TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                  ),
+                                  FutureBuilder<List<DetailTransaksi>>(
+                                    future: DatabaseHelper.instance
+                                        .getDetailTransaksi(item.id!),
+                                    builder: (context, detailSnapshot) {
+                                      if (detailSnapshot.connectionState ==
+                                          ConnectionState.waiting) {
+                                        return const Padding(
+                                          padding: EdgeInsets.all(12),
+                                          child: CircularProgressIndicator(),
+                                        );
+                                      }
+
+                                      if (detailSnapshot.hasError) {
+                                        return const Text(
+                                          'Gagal memuat detail produk.',
+                                        );
+                                      }
+
+                                      final details = detailSnapshot.data ?? [];
+
+                                      if (details.isEmpty) {
+                                        return const Text(
+                                          'Detail produk tidak tersedia.',
+                                        );
+                                      }
+
+                                      return Column(
+                                        children: details.map((detail) {
+                                          return ListTile(
+                                            contentPadding: EdgeInsets.zero,
+                                            title: Text(detail.namaProduk),
+                                            subtitle: Text(
+                                              '${_rupiah(detail.hargaSatuan)} x ${detail.jumlahQty}',
+                                            ),
+                                            trailing: Text(
+                                              _rupiah(detail.subtotal),
+                                              style: const TextStyle(
+                                                fontWeight: FontWeight.bold,
+                                              ),
+                                            ),
+                                          );
+                                        }).toList(),
+                                      );
+                                    },
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      );
+                    },
+                  ),
+                );
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _info(String label, String value) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Expanded(
+            child: Text(label, style: const TextStyle(color: Colors.grey)),
+          ),
+          Flexible(
+            child: Text(
+              value,
+              textAlign: TextAlign.right,
+              style: const TextStyle(fontWeight: FontWeight.w500),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+
+========== FILE: lib/pages/profil_toko_page.dart ==========
+import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'kelola_karyawan_page.dart';
+import 'kelola_pelanggan_page.dart';
+
+class ProfilTokoPage extends StatefulWidget {
+  const ProfilTokoPage({super.key});
+
+  @override
+  State<ProfilTokoPage> createState() => _ProfilTokoPageState();
+}
+
+class _ProfilTokoPageState extends State<ProfilTokoPage> {
+  final _nama = TextEditingController();
+  final _alamat = TextEditingController();
+  final _wa = TextEditingController();
+  final _footer = TextEditingController();
+
+  String _kasirAktif = 'Belum Ditentukan';
+  bool _loading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _muatProfil();
+  }
+
+  Future<void> _muatProfil() async {
+    final prefs = await SharedPreferences.getInstance();
+    _nama.text = prefs.getString('nama_toko') ?? 'SmartKasir Poliban';
+    _alamat.text =
+        prefs.getString('alamat_toko') ??
+        'Jl. Brigjend H. Hasan Basry, Banjarmasin';
+    _wa.text = prefs.getString('no_wa') ?? '081234567890';
+    _footer.text = prefs.getString('footer_struk') ?? 'Terima Kasih Atas Kunjungan Anda! Barang\nyang sudah dibeli tidak dapat ditukar.';
+    if (!mounted) return;
+    setState(() {
+      _kasirAktif =
+          prefs.getString('active_cashier_name') ?? 'Belum Ditentukan';
+      _loading = false;
+    });
+  }
+
+  Future<void> _simpanProfil() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('nama_toko', _nama.text.trim());
+    await prefs.setString('alamat_toko', _alamat.text.trim());
+    await prefs.setString('no_wa', _wa.text.trim());
+    await prefs.setString('footer_struk', _footer.text.trim());
+
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('Profil toko berhasil disimpan.'),
+        backgroundColor: Colors.teal,
+      ),
+    );
+  }
+
+  @override
+  void dispose() {
+    _nama.dispose();
+    _alamat.dispose();
+    _wa.dispose();
+    _footer.dispose();
+    super.dispose();
+  }
+
+  Widget _field(
+    String label,
+    TextEditingController controller,
+    IconData icon, {
+    int maxLines = 1,
+    TextInputType? keyboardType,
+  }) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 16),
+      child: TextField(
+        controller: controller,
+        maxLines: maxLines,
+        keyboardType: keyboardType,
+        decoration: InputDecoration(
+          labelText: label,
+          prefixIcon: Icon(icon),
+          border: const OutlineInputBorder(),
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_loading) {
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    }
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Profil Toko & Pengaturan'),
+        backgroundColor: Colors.teal,
+        foregroundColor: Colors.white,
+      ),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          Card(
+            color: Colors.teal.shade50,
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'Kasir Aktif',
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      color: Colors.teal,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Row(
+                    children: [
+                      const Icon(
+                        Icons.person_pin,
+                        color: Colors.teal,
+                        size: 30,
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          _kasirAktif,
+                          style: const TextStyle(
+                            fontSize: 17,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  OutlinedButton.icon(
+                    onPressed: () async {
+                      await Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const KelolaKaryawanPage(),
+                        ),
+                      );
+                      _muatProfil();
+                    },
+                    icon: const Icon(Icons.people),
+                    label: const Text('Kelola Karyawan'),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          Card(
+            child: ListTile(
+              leading: const CircleAvatar(
+                backgroundColor: Colors.teal,
+                child: Icon(Icons.location_on, color: Colors.white),
+              ),
+              title: const Text(
+                'Data Pelanggan & Lokasi GPS',
+                style: TextStyle(fontWeight: FontWeight.bold),
+              ),
+              subtitle: const Text('Kelola pelanggan dan Google Maps'),
+              trailing: const Icon(Icons.arrow_forward_ios, size: 16),
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => const KelolaPelangganPage(),
+                  ),
+                );
+              },
+            ),
+          ),
+          const SizedBox(height: 20),
+          const SizedBox(height: 20),
+          const Text(
+            'Identitas Toko',
+            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 16),
+          _field('Nama Toko', _nama, Icons.store),
+          _field('Alamat Toko', _alamat, Icons.location_on, maxLines: 2),
+          _field(
+            'Nomor WhatsApp',
+            _wa,
+            Icons.phone,
+            keyboardType: TextInputType.phone,
+          ),
+          _field('Footer Struk', _footer, Icons.receipt, maxLines: 3),
+          const SizedBox(height: 8),
+          FilledButton.icon(
+            onPressed: _simpanProfil,
+            icon: const Icon(Icons.save),
+            label: const Text('Simpan Profil Toko'),
+            style: FilledButton.styleFrom(
+              backgroundColor: Colors.teal,
+              padding: const EdgeInsets.symmetric(vertical: 16),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+
+========== FILE: lib/pages/main_navigation_page.dart ==========
+import 'riwayat_page.dart';
+
+import 'package:flutter/material.dart';
+
+import 'dashboard_page.dart';
+import 'pos_page.dart';
+
+class MainNavigationPage extends StatefulWidget {
+  const MainNavigationPage({super.key});
+
+  @override
+  State<MainNavigationPage> createState() => _MainNavigationPageState();
+}
+
+class _MainNavigationPageState extends State<MainNavigationPage> {
+  int _currentIndex = 0;
+
+  final List<Widget> _pages = const [
+    DashboardPage(),
+    PosPage(),
+    const RiwayatPage(),
+    Center(child: Text('Profil Toko')),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: _pages[_currentIndex],
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: _currentIndex,
+        onTap: (index) {
+          setState(() {
+            _currentIndex = index;
+          });
+        },
+        type: BottomNavigationBarType.fixed,
+        selectedItemColor: Colors.teal,
+        unselectedItemColor: Colors.grey,
+        items: const [
+          BottomNavigationBarItem(
+            icon: Icon(Icons.storefront_outlined),
+            activeIcon: Icon(Icons.storefront),
+            label: 'Beranda',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.shopping_cart_outlined),
+            activeIcon: Icon(Icons.shopping_cart),
+            label: 'Transaksi',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.receipt_long_outlined),
+            activeIcon: Icon(Icons.receipt_long),
+            label: 'Riwayat',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.store_outlined),
+            activeIcon: Icon(Icons.store),
+            label: 'Profil Toko',
+          ),
+        ],
+      ),
+    );
+  }
+}

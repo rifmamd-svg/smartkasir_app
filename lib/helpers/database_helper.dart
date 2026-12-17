@@ -442,6 +442,29 @@ class DatabaseHelper {
     };
   }
 
+  // ANALITIK: 5 PRODUK TERLARIS
+  Future<List<Map<String, dynamic>>> getTopProdukTerlaris({
+    int limit = 5,
+  }) async {
+    final db = await database;
+    return db.rawQuery(
+      '''
+      SELECT
+        d.id_produk,
+        d.nama_produk,
+        SUM(d.jumlah_qty) AS total_terjual,
+        SUM(d.subtotal) AS total_pendapatan
+      FROM detail_transaksi d
+      INNER JOIN transaksi t ON t.id = d.id_transaksi
+      WHERE t.status_transaksi = 'SELESAI'
+      GROUP BY d.id_produk, d.nama_produk
+      ORDER BY total_terjual DESC, total_pendapatan DESC
+      LIMIT ?
+    ''',
+      [limit],
+    );
+  }
+
   // NOMOR FAKTUR OTOMATIS
   Future<String> generateNomorFaktur() async {
     final db = await database;

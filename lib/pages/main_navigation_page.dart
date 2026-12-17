@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import 'dashboard_page.dart';
 import 'pos_page.dart';
+import 'profil_toko_page.dart';
 
 class MainNavigationPage extends StatefulWidget {
   const MainNavigationPage({super.key});
@@ -19,7 +20,7 @@ class _MainNavigationPageState extends State<MainNavigationPage> {
     DashboardPage(),
     PosPage(),
     const RiwayatPage(),
-    Center(child: Text('Profil Toko')),
+    ProfilTokoPage(),
   ];
 
   @override
